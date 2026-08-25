@@ -214,6 +214,7 @@ export const HubProvider: React.FC<{ children: React.ReactNode }> = ({
   }, []);
 
   // Resilient fallback polling for active location
+  // Only updates if DB reading is newer than current live-pushed reading
   useEffect(() => {
     let isMounted = true;
     const pollActiveLocation = async () => {
@@ -228,21 +229,19 @@ export const HubProvider: React.FC<{ children: React.ReactNode }> = ({
         if (reading) {
           setLatestReadings((prev) => {
             const current = prev[selectedLocationId];
-            if (
-              !current ||
-              current.readingId !== reading.readingId ||
-              current.crowdCount !== reading.crowdCount ||
-              current.crowdDensity !== reading.crowdDensity
-            ) {
-              setHistoryReadings((hPrev) => {
-                const hist = hPrev[selectedLocationId] || [];
-                const nextHist = [...hist, reading];
-                if (nextHist.length > 30) nextHist.shift();
-                return { ...hPrev, [selectedLocationId]: nextHist };
-              });
-              return { ...prev, [selectedLocationId]: reading };
+            // Skip if current live-pushed reading is fresher than DB reading
+            if (current) {
+              const currentTs = new Date(current.timestamp).getTime();
+              const dbTs = new Date(reading.timestamp).getTime();
+              if (currentTs >= dbTs) return prev;
             }
-            return prev;
+            setHistoryReadings((hPrev) => {
+              const hist = hPrev[selectedLocationId] || [];
+              const nextHist = [...hist, reading];
+              if (nextHist.length > 30) nextHist.shift();
+              return { ...hPrev, [selectedLocationId]: nextHist };
+            });
+            return { ...prev, [selectedLocationId]: reading };
           });
         }
         if (risk) {
@@ -256,7 +255,7 @@ export const HubProvider: React.FC<{ children: React.ReactNode }> = ({
       }
     };
 
-    const interval = setInterval(pollActiveLocation, 1000);
+    const interval = setInterval(pollActiveLocation, 2000);
     return () => {
       isMounted = false;
       clearInterval(interval);

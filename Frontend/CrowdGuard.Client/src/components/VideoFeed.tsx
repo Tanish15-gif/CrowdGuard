@@ -189,9 +189,9 @@ export const VideoFeed: React.FC = () => {
   const transmitBrowserTelemetry = useCallback(
     async (count: number) => {
       const now = Date.now();
-      if (now - lastTelemetryPostRef.current < 2000) return; // Throttle to 2s
-      lastTelemetryPostRef.current = now;
+      const shouldPostToDb = now - lastTelemetryPostRef.current >= 2000;
 
+      // Always push to live telemetry panel (instant sync)
       const capacity = selectedLocation?.zoneCapacity || 40;
       const density = Number(
         Math.min(100, (count / capacity) * 100).toFixed(1),
@@ -229,18 +229,22 @@ export const VideoFeed: React.FC = () => {
         timestamp: new Date().toISOString(),
       });
 
-      try {
-        await apiClient.postCrowdReading({
-          locationId: selectedLocationId || 1,
-          crowdCount: count,
-          crowdDensity: density,
-          surgeDetected,
-          movementAnomaly: false,
-          riskScore,
-          riskLevel,
-        });
-      } catch (err) {
-        console.warn("Could not sync browser telemetry:", err);
+      // Only post to DB every 2s to avoid flooding
+      if (shouldPostToDb) {
+        lastTelemetryPostRef.current = now;
+        try {
+          await apiClient.postCrowdReading({
+            locationId: selectedLocationId || 1,
+            crowdCount: count,
+            crowdDensity: density,
+            surgeDetected,
+            movementAnomaly: false,
+            riskScore,
+            riskLevel,
+          });
+        } catch (err) {
+          console.warn("Could not sync browser telemetry:", err);
+        }
       }
     },
     [selectedLocation, selectedLocationId, pushLiveTelemetry],
