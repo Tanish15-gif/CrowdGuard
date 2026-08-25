@@ -29,4 +29,11 @@ public class CrowdController : ControllerBase
         var reading = await _readingRepo.GetLatestByLocationAsync(locationId);
         return reading == null ? NotFound() : Ok(reading);
     }
+
+    [HttpGet("recent")]
+    public async Task<IActionResult> GetRecent([FromQuery] int locationId, [FromQuery] int count = 20)
+    {
+        var readings = await _readingRepo.GetRecentByLocationAsync(locationId, count);
+        return Ok(readings.Reverse());
+    }
 }

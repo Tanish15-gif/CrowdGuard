@@ -37,6 +37,7 @@ interface HubContextType {
   acknowledgeAlert: (alertId: number) => Promise<void>;
   resolveIncident: (incidentId: number) => Promise<void>;
   simulateScenario: (kind: ScenarioKind, locationId?: number) => Promise<void>;
+  pushLiveTelemetry: (reading: CrowdReadingDto) => void;
 }
 
 const HubContext = createContext<HubContextType | undefined>(undefined);
@@ -201,6 +202,67 @@ export const HubProvider: React.FC<{ children: React.ReactNode }> = ({
     };
   }, [hubConnection]);
 
+  // Live telemetry push for sub-second synchronization
+  const pushLiveTelemetry = useCallback((reading: CrowdReadingDto) => {
+    setLatestReadings((prev) => ({ ...prev, [reading.locationId]: reading }));
+    setHistoryReadings((prev) => {
+      const current = prev[reading.locationId] || [];
+      const next = [...current, reading];
+      if (next.length > 30) next.shift();
+      return { ...prev, [reading.locationId]: next };
+    });
+  }, []);
+
+  // Resilient fallback polling for active location
+  useEffect(() => {
+    let isMounted = true;
+    const pollActiveLocation = async () => {
+      if (!selectedLocationId) return;
+      try {
+        const [reading, risk] = await Promise.all([
+          apiClient.getLatestCrowdReading(selectedLocationId),
+          apiClient.getLatestRiskEvent(selectedLocationId),
+        ]);
+        if (!isMounted) return;
+
+        if (reading) {
+          setLatestReadings((prev) => {
+            const current = prev[selectedLocationId];
+            if (
+              !current ||
+              current.readingId !== reading.readingId ||
+              current.crowdCount !== reading.crowdCount ||
+              current.crowdDensity !== reading.crowdDensity
+            ) {
+              setHistoryReadings((hPrev) => {
+                const hist = hPrev[selectedLocationId] || [];
+                const nextHist = [...hist, reading];
+                if (nextHist.length > 30) nextHist.shift();
+                return { ...hPrev, [selectedLocationId]: nextHist };
+              });
+              return { ...prev, [selectedLocationId]: reading };
+            }
+            return prev;
+          });
+        }
+        if (risk) {
+          setLatestRiskEvents((prev) => ({
+            ...prev,
+            [selectedLocationId]: risk,
+          }));
+        }
+      } catch (err) {
+        console.warn("Telemetry fallback polling warning:", err);
+      }
+    };
+
+    const interval = setInterval(pollActiveLocation, 1000);
+    return () => {
+      isMounted = false;
+      clearInterval(interval);
+    };
+  }, [selectedLocationId]);
+
   const toggleMute = useCallback(() => {
     const nextState = audioService.toggleMute();
     setIsMuted(nextState);
@@ -357,6 +419,7 @@ export const HubProvider: React.FC<{ children: React.ReactNode }> = ({
         acknowledgeAlert,
         resolveIncident,
         simulateScenario,
+        pushLiveTelemetry,
       }}
     >
       {children}

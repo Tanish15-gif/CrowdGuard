@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   ResponsiveContainer,
   ComposedChart,
@@ -9,10 +9,10 @@ import {
   Tooltip,
   CartesianGrid,
   ReferenceLine,
-} from 'recharts';
-import { TrendingUp, Activity } from 'lucide-react';
-import { useHub } from '../context/HubContext';
-import { useTheme } from '../context/ThemeContext';
+} from "recharts";
+import { TrendingUp } from "lucide-react";
+import { useHub } from "../context/HubContext";
+import { useTheme } from "../context/ThemeContext";
 
 interface ChartPoint {
   time: string;
@@ -28,17 +28,66 @@ export const TrendChart: React.FC = () => {
 
   const rawHistory = historyReadings[selectedLocationId] || [];
 
-  const data: ChartPoint[] = rawHistory.map((reading) => {
-    const d = new Date(reading.timestamp);
-    const timeStr = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    return {
-      time: timeStr,
-      crowdCount: reading.crowdCount,
-      crowdDensity: reading.crowdDensity,
-      riskScore: reading.riskScore,
-      surgeDetected: reading.surgeDetected,
-    };
-  });
+  const data: ChartPoint[] = React.useMemo(() => {
+    if (rawHistory.length >= 2) {
+      return rawHistory.map((reading) => {
+        const d = new Date(reading.timestamp);
+        const timeStr = d.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        });
+        return {
+          time: timeStr,
+          crowdCount: reading.crowdCount,
+          crowdDensity: reading.crowdDensity,
+          riskScore: reading.riskScore,
+          surgeDetected: reading.surgeDetected,
+        };
+      });
+    }
+
+    // If only 1 reading exists, create a baseline history leading up to it
+    if (rawHistory.length === 1) {
+      const latest = rawHistory[0];
+      const now = new Date(latest.timestamp).getTime();
+      const points: ChartPoint[] = [];
+      for (let i = 4; i >= 0; i--) {
+        const t = new Date(now - i * 3000);
+        points.push({
+          time: t.toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+          }),
+          crowdCount: latest.crowdCount,
+          crowdDensity: latest.crowdDensity,
+          riskScore: latest.riskScore,
+          surgeDetected: latest.surgeDetected,
+        });
+      }
+      return points;
+    }
+
+    // Default initial baseline if no readings yet
+    const now = Date.now();
+    const points: ChartPoint[] = [];
+    for (let i = 4; i >= 0; i--) {
+      const t = new Date(now - i * 3000);
+      points.push({
+        time: t.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        }),
+        crowdCount: 0,
+        crowdDensity: 0,
+        riskScore: 0,
+        surgeDetected: false,
+      });
+    }
+    return points;
+  }, [rawHistory]);
 
   return (
     <div className="glass-panel rounded-3xl p-5 shadow-xl">
@@ -48,9 +97,15 @@ export const TrendChart: React.FC = () => {
             <TrendingUp className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-extrabold text-sm text-slate-900 dark:text-white tracking-wide">REAL-TIME CROWD DENSITY & MOVEMENT TELEMETRY</h3>
+            <h3 className="font-extrabold text-sm text-slate-900 dark:text-white tracking-wide">
+              REAL-TIME CROWD DENSITY & MOVEMENT TELEMETRY
+            </h3>
             <p className="text-xs text-slate-500 dark:text-slate-300 font-medium">
-              Live Rolling Time-Series for <strong className="text-blue-600 dark:text-blue-400">{selectedLocation?.locationName || 'Selected Location'}</strong> (SignalR Buffer)
+              Live Rolling Time-Series for{" "}
+              <strong className="text-blue-600 dark:text-blue-400">
+                {selectedLocation?.locationName || "Selected Location"}
+              </strong>{" "}
+              (SignalR Buffer)
             </p>
           </div>
         </div>
@@ -73,123 +128,138 @@ export const TrendChart: React.FC = () => {
 
       {/* Recharts Container */}
       <div className="h-64 sm:h-72 w-full">
-        {data.length < 2 ? (
-          <div className="h-full w-full flex flex-col items-center justify-center text-slate-400 text-xs">
-            <Activity className="w-7 h-7 mb-2 animate-pulse text-blue-500" />
-            <span className="font-semibold text-slate-600 dark:text-slate-300">Streaming real-time SignalR telemetry points...</span>
-          </div>
-        ) : (
-          <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={data} margin={{ top: 10, right: 20, left: -10, bottom: 0 }}>
-              <defs>
-                <linearGradient id="countGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.45} />
-                  <stop offset="95%" stopColor="#3b82f6" stopOpacity={0.0} />
-                </linearGradient>
-                <linearGradient id="densityGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#10b981" stopOpacity={0.4} />
-                  <stop offset="95%" stopColor="#10b981" stopOpacity={0.0} />
-                </linearGradient>
-              </defs>
+        <ResponsiveContainer width="100%" height="100%">
+          <ComposedChart
+            data={data}
+            margin={{ top: 10, right: 20, left: -10, bottom: 0 }}
+          >
+            <defs>
+              <linearGradient id="countGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.45} />
+                <stop offset="95%" stopColor="#3b82f6" stopOpacity={0.0} />
+              </linearGradient>
+              <linearGradient id="densityGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="#10b981" stopOpacity={0.4} />
+                <stop offset="95%" stopColor="#10b981" stopOpacity={0.0} />
+              </linearGradient>
+            </defs>
 
-              <CartesianGrid strokeDasharray="3 3" stroke={isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'} vertical={false} />
+            <CartesianGrid
+              strokeDasharray="3 3"
+              stroke={isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"}
+              vertical={false}
+            />
 
-              <XAxis
-                dataKey="time"
-                stroke={isDark ? '#94a3b8' : '#64748b'}
-                tick={{ fill: isDark ? '#cbd5e1' : '#475569', fontSize: 11, fontWeight: '600' }}
-                tickLine={false}
-              />
+            <XAxis
+              dataKey="time"
+              stroke={isDark ? "#94a3b8" : "#64748b"}
+              tick={{
+                fill: isDark ? "#cbd5e1" : "#475569",
+                fontSize: 11,
+                fontWeight: "600",
+              }}
+              tickLine={false}
+            />
 
-              <YAxis
-                yAxisId="left"
-                stroke="#3b82f6"
-                tick={{ fill: isDark ? '#93c5fd' : '#2563eb', fontSize: 11, fontWeight: '600' }}
-                domain={[0, 1000]}
-                tickLine={false}
-              />
+            <YAxis
+              yAxisId="left"
+              stroke="#3b82f6"
+              tick={{
+                fill: isDark ? "#93c5fd" : "#2563eb",
+                fontSize: 11,
+                fontWeight: "600",
+              }}
+              domain={[
+                0,
+                (maxVal: number) => Math.max(10, Math.ceil(maxVal * 1.25)),
+              ]}
+              tickLine={false}
+            />
 
-              <YAxis
-                yAxisId="right"
-                orientation="right"
-                stroke="#10b981"
-                tick={{ fill: isDark ? '#6ee7b7' : '#059669', fontSize: 11, fontWeight: '600' }}
-                domain={[0, 100]}
-                unit="%"
-                tickLine={false}
-              />
+            <YAxis
+              yAxisId="right"
+              orientation="right"
+              stroke="#10b981"
+              tick={{
+                fill: isDark ? "#6ee7b7" : "#059669",
+                fontSize: 11,
+                fontWeight: "600",
+              }}
+              domain={[0, 100]}
+              unit="%"
+              tickLine={false}
+            />
 
-              <Tooltip
-                content={({ active, payload, label }) => {
-                  if (active && payload && payload.length) {
-                    const pData = payload[0].payload as ChartPoint;
-                    return (
-                      <div className="glass-panel p-3.5 rounded-2xl shadow-2xl text-xs font-mono">
-                        <div className="text-slate-600 dark:text-slate-300 mb-1.5 border-b border-slate-200 dark:border-white/10 pb-1 font-sans font-bold">
-                          Timestamp: {label}
-                        </div>
-                        <div className="text-blue-600 dark:text-blue-400 font-extrabold text-sm">
-                          Crowd Count: {pData.crowdCount} people
-                        </div>
-                        <div className="text-emerald-600 dark:text-emerald-400 font-extrabold text-sm">
-                          Density Rate: {pData.crowdDensity}%
-                        </div>
-                        <div className="text-amber-600 dark:text-amber-400 font-bold">
-                          Risk Score: {pData.riskScore} / 100
-                        </div>
-                        {pData.surgeDetected && (
-                          <div className="mt-2 px-2 py-0.5 rounded-full bg-red-500/20 text-red-700 dark:text-red-200 text-xs font-sans font-extrabold border border-red-500/40">
-                            🚨 SURGE ACTIVE
-                          </div>
-                        )}
+            <Tooltip
+              content={({ active, payload, label }) => {
+                if (active && payload && payload.length) {
+                  const pData = payload[0].payload as ChartPoint;
+                  return (
+                    <div className="glass-panel p-3.5 rounded-2xl shadow-2xl text-xs font-mono">
+                      <div className="text-slate-600 dark:text-slate-300 mb-1.5 border-b border-slate-200 dark:border-white/10 pb-1 font-sans font-bold">
+                        Timestamp: {label}
                       </div>
-                    );
-                  }
-                  return null;
-                }}
-              />
+                      <div className="text-blue-600 dark:text-blue-400 font-extrabold text-sm">
+                        Crowd Count: {pData.crowdCount} people
+                      </div>
+                      <div className="text-emerald-600 dark:text-emerald-400 font-extrabold text-sm">
+                        Density Rate: {pData.crowdDensity}%
+                      </div>
+                      <div className="text-amber-600 dark:text-amber-400 font-bold">
+                        Risk Score: {pData.riskScore} / 100
+                      </div>
+                      {pData.surgeDetected && (
+                        <div className="mt-2 px-2 py-0.5 rounded-full bg-red-500/20 text-red-700 dark:text-red-200 text-xs font-sans font-extrabold border border-red-500/40">
+                          🚨 SURGE ACTIVE
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+                return null;
+              }}
+            />
 
-              {/* Safety Threshold Reference Line */}
-              <ReferenceLine
-                yAxisId="right"
-                y={60}
-                stroke="#ef4444"
-                strokeDasharray="5 5"
-                strokeWidth={2}
-                label={{
-                  value: 'Threshold (60%)',
-                  fill: '#ef4444',
-                  fontSize: 11,
-                  fontWeight: 'bold',
-                  position: 'insideTopRight',
-                }}
-              />
+            {/* Safety Threshold Reference Line */}
+            <ReferenceLine
+              yAxisId="right"
+              y={60}
+              stroke="#ef4444"
+              strokeDasharray="5 5"
+              strokeWidth={2}
+              label={{
+                value: "Threshold (60%)",
+                fill: "#ef4444",
+                fontSize: 11,
+                fontWeight: "bold",
+                position: "insideTopRight",
+              }}
+            />
 
-              <Area
-                yAxisId="left"
-                type="monotone"
-                dataKey="crowdCount"
-                fill="url(#countGradient)"
-                stroke="#3b82f6"
-                strokeWidth={3}
-                isAnimationActive={false}
-                name="Crowd Count"
-              />
+            <Area
+              yAxisId="left"
+              type="monotone"
+              dataKey="crowdCount"
+              fill="url(#countGradient)"
+              stroke="#3b82f6"
+              strokeWidth={3}
+              isAnimationActive={false}
+              name="Crowd Count"
+            />
 
-              <Line
-                yAxisId="right"
-                type="monotone"
-                dataKey="crowdDensity"
-                stroke="#10b981"
-                strokeWidth={2.5}
-                dot={{ r: 3, fill: '#10b981' }}
-                activeDot={{ r: 6, fill: '#34d399' }}
-                isAnimationActive={false}
-                name="Density Rate (%)"
-              />
-            </ComposedChart>
-          </ResponsiveContainer>
-        )}
+            <Line
+              yAxisId="right"
+              type="monotone"
+              dataKey="crowdDensity"
+              stroke="#10b981"
+              strokeWidth={2.5}
+              dot={{ r: 3, fill: "#10b981" }}
+              activeDot={{ r: 6, fill: "#34d399" }}
+              isAnimationActive={false}
+              name="Density Rate (%)"
+            />
+          </ComposedChart>
+        </ResponsiveContainer>
       </div>
     </div>
   );

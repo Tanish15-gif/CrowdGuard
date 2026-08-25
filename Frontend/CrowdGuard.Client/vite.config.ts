@@ -25,6 +25,11 @@ export default defineConfig({
         target: "http://localhost:5017",
         changeOrigin: true,
       },
+      // Proxy Python YOLO MJPEG video stream
+      "/video_feed": {
+        target: "http://localhost:5000",
+        changeOrigin: true,
+      },
     },
   },
 });

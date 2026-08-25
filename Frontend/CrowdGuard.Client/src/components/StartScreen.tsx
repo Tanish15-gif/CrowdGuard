@@ -1,12 +1,22 @@
-import React from 'react';
-import { ShieldAlert, Activity, ArrowRight, Video, Cpu, Server, Lock } from 'lucide-react';
-import { ThemeToggle } from './ThemeToggle';
+import React from "react";
+import {
+  ShieldAlert,
+  Activity,
+  ArrowRight,
+  Video,
+  Cpu,
+  Server,
+  Lock,
+} from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface StartScreenProps {
   onStartMonitoring: () => void;
 }
 
-export const StartScreen: React.FC<StartScreenProps> = ({ onStartMonitoring }) => {
+export const StartScreen: React.FC<StartScreenProps> = ({
+  onStartMonitoring,
+}) => {
   return (
     <div className="relative min-h-screen w-full bg-slate-100 dark:bg-[#020617] text-slate-900 dark:text-white overflow-hidden flex flex-col items-center justify-center p-4 sm:p-6 select-none transition-colors duration-200">
       {/* Dynamic Ambient Background Blobs */}
@@ -24,20 +34,14 @@ export const StartScreen: React.FC<StartScreenProps> = ({ onStartMonitoring }) =
 
       {/* Central Glass Card */}
       <div className="relative z-10 w-full max-w-2xl glass-panel rounded-3xl p-8 sm:p-12 text-center shadow-2xl backdrop-blur-2xl">
-        {/* System Ready Pill & Problem Code */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
+        {/* System Ready Pill */}
+        <div className="flex items-center justify-center gap-3 mb-8">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 dark:bg-emerald-500/20 border border-emerald-500/30 dark:border-emerald-400/50 text-emerald-600 dark:text-emerald-300 text-xs font-black uppercase tracking-wider shadow-sm">
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 dark:bg-emerald-400"></span>
             </span>
-            SYSTEM READY
-          </div>
-
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/15 dark:bg-blue-500/20 border border-blue-500/30 dark:border-blue-400/40 text-blue-600 dark:text-blue-300 text-xs font-bold tracking-wide">
-            <span>RIH-PS-015</span>
-            <span className="text-slate-400 dark:text-slate-500">|</span>
-            <span>Theme: Disaster Management</span>
+            <span>SYSTEM READY</span>
           </div>
         </div>
 
@@ -50,10 +54,13 @@ export const StartScreen: React.FC<StartScreenProps> = ({ onStartMonitoring }) =
 
         {/* Title & Tagline */}
         <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white mb-3">
-          CROWD<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-cyan-500 to-emerald-500 dark:from-blue-400 dark:via-cyan-300 dark:to-emerald-400">GUARD</span> AI
+          CROWD
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-cyan-500 to-emerald-500 dark:from-blue-400 dark:via-cyan-300 dark:to-emerald-400">
+            GUARD
+          </span>
         </h1>
         <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-lg mx-auto font-medium leading-relaxed mb-8">
-          AI-Based Crowd & Public Safety Management System
+          Real-Time Crowd & Public Safety Management System
         </p>
 
         {/* Quick Capabilities Highlights */}
@@ -61,9 +68,11 @@ export const StartScreen: React.FC<StartScreenProps> = ({ onStartMonitoring }) =
           <div className="bg-slate-100 dark:bg-slate-950/80 rounded-2xl p-3.5 border border-slate-200 dark:border-white/10 shadow-sm">
             <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 text-xs font-bold mb-1">
               <Video className="w-4 h-4" />
-              <span>Vision AI</span>
+              <span>Vision Engine</span>
             </div>
-            <p className="text-xs text-slate-700 dark:text-slate-300 font-medium">YOLO Detection</p>
+            <p className="text-xs text-slate-700 dark:text-slate-300 font-medium">
+              YOLO Detection
+            </p>
           </div>
 
           <div className="bg-slate-100 dark:bg-slate-950/80 rounded-2xl p-3.5 border border-slate-200 dark:border-white/10 shadow-sm">
@@ -71,7 +80,9 @@ export const StartScreen: React.FC<StartScreenProps> = ({ onStartMonitoring }) =
               <Activity className="w-4 h-4" />
               <span>Telemetry</span>
             </div>
-            <p className="text-xs text-slate-700 dark:text-slate-300 font-medium">Live SignalR</p>
+            <p className="text-xs text-slate-700 dark:text-slate-300 font-medium">
+              Live SignalR
+            </p>
           </div>
 
           <div className="bg-slate-100 dark:bg-slate-950/80 rounded-2xl p-3.5 border border-slate-200 dark:border-white/10 shadow-sm">
@@ -79,7 +90,9 @@ export const StartScreen: React.FC<StartScreenProps> = ({ onStartMonitoring }) =
               <Cpu className="w-4 h-4" />
               <span>Explainable</span>
             </div>
-            <p className="text-xs text-slate-700 dark:text-slate-300 font-medium">Multi-Factor Risk</p>
+            <p className="text-xs text-slate-700 dark:text-slate-300 font-medium">
+              Multi-Factor Risk
+            </p>
           </div>
 
           <div className="bg-slate-100 dark:bg-slate-950/80 rounded-2xl p-3.5 border border-slate-200 dark:border-white/10 shadow-sm">
@@ -87,7 +100,9 @@ export const StartScreen: React.FC<StartScreenProps> = ({ onStartMonitoring }) =
               <Server className="w-4 h-4" />
               <span>Lifecycle</span>
             </div>
-            <p className="text-xs text-slate-700 dark:text-slate-300 font-medium">Human-In-Loop</p>
+            <p className="text-xs text-slate-700 dark:text-slate-300 font-medium">
+              Human-In-Loop
+            </p>
           </div>
         </div>
 
@@ -103,14 +118,18 @@ export const StartScreen: React.FC<StartScreenProps> = ({ onStartMonitoring }) =
 
           <div className="flex items-center justify-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
             <Lock className="w-4 h-4 text-emerald-500 dark:text-emerald-400" />
-            <span>Public Safety Mode · Direct Dashboard Access (Zero Login Required)</span>
+            <span>
+              Public Safety Mode · Direct Dashboard Access (Zero Login Required)
+            </span>
           </div>
         </div>
       </div>
 
       {/* Footer Info */}
       <footer className="relative z-10 mt-8 text-center text-xs text-slate-500 font-medium">
-        <p>CROWDGUARD AI · Disaster Management & Public Safety Surveillance Engine</p>
+        <p>
+          CROWDGUARD · Disaster Management & Public Safety Surveillance Engine
+        </p>
       </footer>
     </div>
   );
