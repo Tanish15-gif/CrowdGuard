@@ -19,6 +19,64 @@ public class GroqService : IGroqService
         _logger = logger;
     }
 
+    // Services/GroqService.cs — add this method to your existing class
+    public async Task<string> GenerateChatResponseAsync(string userMessage, string? contextJson)
+    {
+        try
+        {
+            var systemPrompt =
+                "You are CrowdGuard AI, an assistant embedded in a real-time public safety crowd monitoring dashboard. " +
+                "Answer questions about crowd density, risk levels, alerts, incidents, and system features concisely, " +
+                "in 2-4 sentences, in a professional but approachable tone. If given live telemetry context as JSON, use it to answer precisely.";
+
+            var userPrompt = string.IsNullOrWhiteSpace(contextJson)
+                ? userMessage
+                : $"Live context: {contextJson}\n\nUser question: {userMessage}";
+
+            var request = new DTOs.Groq.GroqChatRequest
+            {
+                Model = _config["Groq:Model"] ?? "llama-3.3-70b-versatile",
+                Messages = new List<DTOs.Groq.GroqMessage>
+            {
+                new() { Role = "system", Content = systemPrompt },
+                new() { Role = "user", Content = userPrompt }
+            },
+                Temperature = 0.5,
+                MaxTokens = 200
+            };
+
+            var json = System.Text.Json.JsonSerializer.Serialize(request);
+            var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+
+            var apiKey = _config["Groq:ApiKey"];
+            _http.DefaultRequestHeaders.Authorization =
+                new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", apiKey);
+
+            var baseUrl = _config["Groq:BaseUrl"] ?? "https://api.groq.com/openai/v1/chat/completions";
+            var response = await _http.PostAsync(baseUrl, content);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var err = await response.Content.ReadAsStringAsync();
+                _logger.LogError("Groq chat error: {Error}", err);
+                return "I'm having trouble reaching my AI backend right now — try again in a moment.";
+            }
+
+            var responseJson = await response.Content.ReadAsStringAsync();
+            var parsed = System.Text.Json.JsonSerializer.Deserialize<DTOs.Groq.GroqChatResponse>(responseJson);
+            var text = parsed?.Choices?.FirstOrDefault()?.Message?.Content?.Trim();
+
+            return string.IsNullOrWhiteSpace(text)
+                ? "I couldn't generate a response for that — try rephrasing your question."
+                : text;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Groq chat call failed");
+            return "I'm having trouble reaching my AI backend right now — try again in a moment.";
+        }
+    }
+
     public async Task<string> GenerateRiskExplanationAsync(CrowdInputDto dto, string locationName)
     {
         try

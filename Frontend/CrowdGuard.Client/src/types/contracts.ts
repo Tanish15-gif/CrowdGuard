@@ -68,3 +68,17 @@ export interface RiskEventDto {
 
 export type ScenarioKind = "normal" | "high" | "surge" | "critical";
 
+export interface CrowdInputDto {
+  locationId: number;
+  crowdCount: number;
+  crowdDensity: number;
+  surgeDetected: boolean;
+  movementAnomaly: boolean;
+  riskScore: number;
+  riskLevel: string;
+}
+
+export interface ChatRequestDto {
+  message: string;
+  contextJson?: string | null;
+}

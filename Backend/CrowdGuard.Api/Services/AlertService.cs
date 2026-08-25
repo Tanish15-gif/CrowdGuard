@@ -19,7 +19,11 @@ public class AlertService : IAlertService
         _hub = hub;
     }
 
-    public async Task<IEnumerable<Alert>> GetRecentAlertsAsync() => await _alertRepo.GetRecentAsync();
+    public async Task<IEnumerable<Alert>> GetRecentAlertsAsync(string? status = null)
+    {
+        var alerts = await _alertRepo.GetAllAsync();
+        return status == null ? alerts : alerts.Where(a => a.Status == status);
+    }
 
     public async Task<Alert> AcknowledgeAsync(int alertId)
     {
@@ -31,7 +35,7 @@ public class AlertService : IAlertService
         _alertRepo.Update(alert);
         await _alertRepo.SaveChangesAsync();
 
-        await _hub.Clients.All.SendAsync("AlertAcknowledged", alert);
+        await _hub.Clients.All.SendAsync("onAlertAcknowledged", alert);
         return alert;
     }
 }

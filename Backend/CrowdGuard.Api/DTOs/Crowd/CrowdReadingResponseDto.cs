@@ -7,10 +7,10 @@ public class CrowdReadingResponseDto
     public string LocationName { get; set; } = default!;
     public int CrowdCount { get; set; }
     public double CrowdDensity { get; set; }
-    public string RiskLevel { get; set; } = default!;
+    public bool SurgeDetected { get; set; }
+    public bool MovementAnomaly { get; set; }
     public double RiskScore { get; set; }
+    public string RiskLevel { get; set; } = default!;
+    public string AlertStatus { get; set; } = "NONE";
     public DateTime Timestamp { get; set; }
-    public bool AlertCreated { get; set; }
-    public bool IncidentCreated { get; set; }
-    public string? IncidentCode { get; set; }
 }

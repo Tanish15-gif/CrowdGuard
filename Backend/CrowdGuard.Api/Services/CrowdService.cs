@@ -14,23 +14,24 @@ public class CrowdService : ICrowdService
     private readonly ILocationRepository _locationRepo;
     private readonly IAlertRepository _alertRepo;
     private readonly IIncidentRepository _incidentRepo;
+    private readonly IRiskEventRepository _riskEventRepo;
     private readonly IHubContext<CrowdHub> _hub;
     private readonly IGroqService _groqService;
 
-    public CrowdService
-    (
+    public CrowdService(
         ICrowdReadingRepository readingRepo,
         ILocationRepository locationRepo,
         IAlertRepository alertRepo,
         IIncidentRepository incidentRepo,
+        IRiskEventRepository riskEventRepo,
         IHubContext<CrowdHub> hub,
-        IGroqService groqService
-    )
+        IGroqService groqService)
     {
         _readingRepo = readingRepo;
         _locationRepo = locationRepo;
         _alertRepo = alertRepo;
         _incidentRepo = incidentRepo;
+        _riskEventRepo = riskEventRepo;
         _hub = hub;
         _groqService = groqService;
     }
@@ -57,7 +58,24 @@ public class CrowdService : ICrowdService
         await _readingRepo.AddAsync(reading);
         await _readingRepo.SaveChangesAsync();
 
-        await _hub.Clients.All.SendAsync("ReceiveCrowdUpdate", reading);
+        // Write RiskEvent (explainable breakdown) — matches frontend's XAI weighting
+        var densityScore = Math.Round(dto.CrowdDensity * 0.40, 1);
+        var surgeScore = dto.SurgeDetected ? Math.Round(20 + Math.Min(dto.RiskScore, 30) * 0.15, 1) : 0;
+        var movementScore = dto.MovementAnomaly ? Math.Round(15 + Math.Min(dto.RiskScore, 25) * 0.10, 1) : 0;
+        var capacityScore = Math.Round(((double)dto.CrowdCount / location.ZoneCapacity) * 15, 1);
+
+        var riskEvent = new RiskEvent
+        {
+            LocationId = dto.LocationId,
+            DensityScore = densityScore,
+            SurgeScore = surgeScore,
+            MovementScore = movementScore,
+            ZoneCapacityScore = capacityScore,
+            FinalRiskScore = dto.RiskScore,
+            Timestamp = reading.Timestamp
+        };
+        await _riskEventRepo.AddAsync(riskEvent);
+        await _riskEventRepo.SaveChangesAsync();
 
         var response = new CrowdReadingResponseDto
         {
@@ -66,29 +84,33 @@ public class CrowdService : ICrowdService
             LocationName = reading.LocationName,
             CrowdCount = reading.CrowdCount,
             CrowdDensity = reading.CrowdDensity,
-            RiskLevel = reading.RiskLevel,
+            SurgeDetected = reading.SurgeDetected,
+            MovementAnomaly = reading.MovementAnomaly,
             RiskScore = reading.RiskScore,
+            RiskLevel = reading.RiskLevel,
+            AlertStatus = reading.AlertStatus,
             Timestamp = reading.Timestamp
         };
 
         if (dto.RiskLevel is "HIGH" or "CRITICAL")
         {
             var alert = await CreateAlertAsync(dto, reading);
-            response.AlertCreated = true;
-
             reading.AlertStatus = "PENDING";
+            response.AlertStatus = "PENDING";
             await _readingRepo.SaveChangesAsync();
 
             if (dto.RiskLevel == "CRITICAL")
             {
-                var incident = await CreateIncidentAsync(dto, alert);
-                response.IncidentCreated = true;
-                response.IncidentCode = incident.IncidentCode;
+                await CreateIncidentAsync(dto, alert);
             }
         }
 
+        // renamed to match frontend's expected event name
+        await _hub.Clients.All.SendAsync("onCrowdUpdate", response);
+
         return response;
     }
+
     private async Task<Alert> CreateAlertAsync(CrowdInputDto dto, CrowdReading reading)
     {
         var reason = await _groqService.GenerateRiskExplanationAsync(dto, reading.LocationName);
@@ -107,7 +129,8 @@ public class CrowdService : ICrowdService
         await _alertRepo.AddAsync(alert);
         await _alertRepo.SaveChangesAsync();
 
-        await _hub.Clients.All.SendAsync("ReceiveAlert", alert);
+        // renamed to match frontend
+        await _hub.Clients.All.SendAsync("onNewAlert", alert);
         return alert;
     }
 
@@ -128,7 +151,8 @@ public class CrowdService : ICrowdService
         await _incidentRepo.AddAsync(incident);
         await _incidentRepo.SaveChangesAsync();
 
-        await _hub.Clients.All.SendAsync("ReceiveIncident", incident);
+        // renamed to match frontend
+        await _hub.Clients.All.SendAsync("onIncidentCreated", incident);
         return incident;
     }
 }

@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace CrowdGuard.Api.Controllers;
 
 [ApiController]
-[Route("locations")]
+[Route("api/locations")]
 public class LocationsController : ControllerBase
 {
     private readonly ILocationRepository _locationRepo;

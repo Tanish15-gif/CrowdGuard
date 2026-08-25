@@ -1,15 +1,24 @@
-import React from 'react';
-import { Users, Gauge, AlertTriangle, Activity, Zap, ShieldCheck, ShieldAlert, TrendingUp } from 'lucide-react';
-import { useHub } from '../context/HubContext';
-import { RiskLevel } from '../types/contracts';
+import React from "react";
+import {
+  Users,
+  Gauge,
+  AlertTriangle,
+  Activity,
+  Zap,
+  ShieldCheck,
+  ShieldAlert,
+  TrendingUp,
+} from "lucide-react";
+import { useHub } from "../context/HubContext";
+import { RiskLevel } from "../types/contracts";
 
 export const CrowdStatusPanel: React.FC = () => {
   const { selectedLocation, selectedReading } = useHub();
 
-  const count = selectedReading?.crowdCount ?? 125;
-  const density = selectedReading?.crowdDensity ?? 12.5;
-  const riskLevel: RiskLevel = selectedReading?.riskLevel ?? 'NORMAL';
-  const riskScore = selectedReading?.riskScore ?? 5.0;
+  const count = selectedReading?.crowdCount ?? 0;
+  const density = selectedReading?.crowdDensity ?? 0;
+  const riskLevel: RiskLevel = selectedReading?.riskLevel ?? "NORMAL";
+  const riskScore = selectedReading?.riskScore ?? 0;
   const surge = selectedReading?.surgeDetected ?? false;
   const movement = selectedReading?.movementAnomaly ?? false;
   const capacity = selectedLocation?.zoneCapacity ?? 1000;
@@ -17,42 +26,46 @@ export const CrowdStatusPanel: React.FC = () => {
 
   const getRiskTheme = (level: RiskLevel) => {
     switch (level) {
-      case 'CRITICAL':
+      case "CRITICAL":
         return {
-          bg: 'bg-red-500/15 dark:bg-red-500/25',
-          border: 'border-red-500/40 dark:border-red-500/60',
-          text: 'text-red-600 dark:text-red-400',
-          badgeBg: 'bg-red-500/20 dark:bg-red-500/30 text-red-700 dark:text-red-300 border-red-500/40 dark:border-red-500/60',
-          glow: 'glow-red',
-          label: 'CRITICAL HAZARD',
+          bg: "bg-red-500/15 dark:bg-red-500/25",
+          border: "border-red-500/40 dark:border-red-500/60",
+          text: "text-red-600 dark:text-red-400",
+          badgeBg:
+            "bg-red-500/20 dark:bg-red-500/30 text-red-700 dark:text-red-300 border-red-500/40 dark:border-red-500/60",
+          glow: "glow-red",
+          label: "CRITICAL HAZARD",
         };
-      case 'HIGH':
+      case "HIGH":
         return {
-          bg: 'bg-orange-500/15 dark:bg-orange-500/25',
-          border: 'border-orange-500/40 dark:border-orange-500/60',
-          text: 'text-orange-600 dark:text-orange-400',
-          badgeBg: 'bg-orange-500/20 dark:bg-orange-500/30 text-orange-700 dark:text-orange-300 border-orange-500/40 dark:border-orange-500/60',
-          glow: 'glow-amber',
-          label: 'HIGH RISK',
+          bg: "bg-orange-500/15 dark:bg-orange-500/25",
+          border: "border-orange-500/40 dark:border-orange-500/60",
+          text: "text-orange-600 dark:text-orange-400",
+          badgeBg:
+            "bg-orange-500/20 dark:bg-orange-500/30 text-orange-700 dark:text-orange-300 border-orange-500/40 dark:border-orange-500/60",
+          glow: "glow-amber",
+          label: "HIGH RISK",
         };
-      case 'MODERATE':
+      case "MODERATE":
         return {
-          bg: 'bg-amber-500/15 dark:bg-amber-500/25',
-          border: 'border-amber-500/40 dark:border-amber-500/60',
-          text: 'text-amber-600 dark:text-amber-400',
-          badgeBg: 'bg-amber-500/20 dark:bg-amber-500/30 text-amber-700 dark:text-amber-300 border-amber-500/40 dark:border-amber-500/60',
-          glow: 'glow-amber',
-          label: 'MODERATE CAUTION',
+          bg: "bg-amber-500/15 dark:bg-amber-500/25",
+          border: "border-amber-500/40 dark:border-amber-500/60",
+          text: "text-amber-600 dark:text-amber-400",
+          badgeBg:
+            "bg-amber-500/20 dark:bg-amber-500/30 text-amber-700 dark:text-amber-300 border-amber-500/40 dark:border-amber-500/60",
+          glow: "glow-amber",
+          label: "MODERATE CAUTION",
         };
-      case 'NORMAL':
+      case "NORMAL":
       default:
         return {
-          bg: 'bg-emerald-500/15 dark:bg-emerald-500/20',
-          border: 'border-emerald-500/40 dark:border-emerald-500/50',
-          text: 'text-emerald-600 dark:text-emerald-300',
-          badgeBg: 'bg-emerald-500/20 dark:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border-emerald-400/50',
-          glow: 'glow-green',
-          label: 'CROWD LEVEL NORMAL',
+          bg: "bg-emerald-500/15 dark:bg-emerald-500/20",
+          border: "border-emerald-500/40 dark:border-emerald-500/50",
+          text: "text-emerald-600 dark:text-emerald-300",
+          badgeBg:
+            "bg-emerald-500/20 dark:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border-emerald-400/50",
+          glow: "glow-green",
+          label: "CROWD LEVEL NORMAL",
         };
     }
   };
@@ -69,13 +82,19 @@ export const CrowdStatusPanel: React.FC = () => {
               <Activity className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-sm text-slate-900 dark:text-white tracking-wide">ZONE CROWD TELEMETRY</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-300 font-medium">SignalR Real-Time Telemetry Stream</p>
+              <h3 className="font-extrabold text-sm text-slate-900 dark:text-white tracking-wide">
+                ZONE CROWD TELEMETRY
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-300 font-medium">
+                SignalR Real-Time Telemetry Stream
+              </p>
             </div>
           </div>
 
-          <div className={`px-3 py-1.5 rounded-full text-xs font-extrabold border tracking-wider flex items-center gap-1.5 shadow-sm ${theme.badgeBg}`}>
-            {riskLevel === 'NORMAL' ? (
+          <div
+            className={`px-3 py-1.5 rounded-full text-xs font-extrabold border tracking-wider flex items-center gap-1.5 shadow-sm ${theme.badgeBg}`}
+          >
+            {riskLevel === "NORMAL" ? (
               <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-300" />
             ) : (
               <ShieldAlert className="w-4 h-4 animate-pulse" />
@@ -94,12 +113,16 @@ export const CrowdStatusPanel: React.FC = () => {
             </div>
             <div className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight font-mono">
               {count}
-              <span className="text-xs text-slate-500 dark:text-slate-300 font-sans ml-1">people</span>
+              <span className="text-xs text-slate-500 dark:text-slate-300 font-sans ml-1">
+                people
+              </span>
             </div>
             <div className="mt-1 text-xs text-slate-500 dark:text-slate-300 flex items-center gap-1">
               <span>Cap: {capacity}</span>
               <span className="text-slate-400">·</span>
-              <span className="text-blue-600 dark:text-blue-400 font-bold">{capacityPercent}% full</span>
+              <span className="text-blue-600 dark:text-blue-400 font-bold">
+                {capacityPercent}% full
+              </span>
             </div>
           </div>
 
@@ -111,25 +134,38 @@ export const CrowdStatusPanel: React.FC = () => {
             </div>
             <div className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight font-mono">
               {density}
-              <span className="text-xs text-slate-500 dark:text-slate-300 font-sans ml-1">%</span>
+              <span className="text-xs text-slate-500 dark:text-slate-300 font-sans ml-1">
+                %
+              </span>
             </div>
             <div className="mt-1 text-xs text-slate-500 dark:text-slate-300 flex items-center gap-1">
-              <span>Limit: <strong className="text-slate-700 dark:text-slate-200">60%</strong></span>
+              <span>
+                Limit:{" "}
+                <strong className="text-slate-700 dark:text-slate-200">
+                  60%
+                </strong>
+              </span>
             </div>
           </div>
 
           {/* 3. Risk Score */}
-          <div className={`p-3.5 rounded-2xl border ${theme.bg} ${theme.border} relative overflow-hidden`}>
+          <div
+            className={`p-3.5 rounded-2xl border ${theme.bg} ${theme.border} relative overflow-hidden`}
+          >
             <div className="flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-white mb-1">
               <span>Risk Score</span>
               <AlertTriangle className={`w-4 h-4 ${theme.text}`} />
             </div>
-            <div className={`text-3xl font-extrabold tracking-tight font-mono ${theme.text} ${theme.glow}`}>
+            <div
+              className={`text-3xl font-extrabold tracking-tight font-mono ${theme.text} ${theme.glow}`}
+            >
               {riskScore}
               <span className="text-xs opacity-80 font-sans ml-1">/ 100</span>
             </div>
             <div className="mt-1 text-xs font-medium flex items-center gap-1">
-              <span>Status: <strong>{riskLevel}</strong></span>
+              <span>
+                Status: <strong>{riskLevel}</strong>
+              </span>
             </div>
           </div>
         </div>
@@ -137,19 +173,25 @@ export const CrowdStatusPanel: React.FC = () => {
         {/* Capacity Progress Bar */}
         <div className="glass-panel-subtle p-4 rounded-2xl mb-4">
           <div className="flex items-center justify-between text-xs mb-2">
-            <span className="text-slate-700 dark:text-slate-200 font-bold">Zone Capacity Occupancy</span>
-            <span className="text-slate-900 dark:text-white font-mono font-bold">{count} / {capacity} ({capacityPercent}%)</span>
+            <span className="text-slate-700 dark:text-slate-200 font-bold">
+              Zone Capacity Occupancy
+            </span>
+            <span className="text-slate-900 dark:text-white font-mono font-bold">
+              {count} / {capacity} ({capacityPercent}%)
+            </span>
           </div>
           <div className="h-3.5 w-full bg-slate-200 dark:bg-slate-950 rounded-full overflow-hidden p-0.5 border border-slate-300 dark:border-white/15">
             <div
               className={`h-full rounded-full transition-all duration-500 ${
                 capacityPercent >= 85
-                  ? 'bg-gradient-to-r from-orange-500 to-red-500 shadow-sm'
+                  ? "bg-gradient-to-r from-orange-500 to-red-500 shadow-sm"
                   : capacityPercent >= 60
-                  ? 'bg-gradient-to-r from-amber-500 to-orange-500'
-                  : 'bg-gradient-to-r from-blue-500 to-emerald-500'
+                    ? "bg-gradient-to-r from-amber-500 to-orange-500"
+                    : "bg-gradient-to-r from-blue-500 to-emerald-500"
               }`}
-              style={{ width: `${Math.max(4, Math.min(100, capacityPercent))}%` }}
+              style={{
+                width: `${Math.max(4, Math.min(100, capacityPercent))}%`,
+              }}
             />
           </div>
         </div>
@@ -165,14 +207,20 @@ export const CrowdStatusPanel: React.FC = () => {
           <div
             className={`p-3 rounded-2xl border flex items-center gap-2.5 transition-all ${
               surge
-                ? 'bg-red-500/20 dark:bg-red-500/30 border-red-500/50 text-red-700 dark:text-red-200 animate-pulse-glow shadow-sm'
-                : 'glass-panel-subtle text-slate-600 dark:text-slate-300'
+                ? "bg-red-500/20 dark:bg-red-500/30 border-red-500/50 text-red-700 dark:text-red-200 animate-pulse-glow shadow-sm"
+                : "glass-panel-subtle text-slate-600 dark:text-slate-300"
             }`}
           >
-            <Zap className={`w-5 h-5 ${surge ? 'text-red-500 dark:text-red-400' : 'text-slate-400'}`} />
+            <Zap
+              className={`w-5 h-5 ${surge ? "text-red-500 dark:text-red-400" : "text-slate-400"}`}
+            />
             <div>
-              <div className="text-xs font-bold text-slate-900 dark:text-white">{surge ? '🚨 SURGE DETECTED' : 'SURGE: CLEAR'}</div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-300">{surge ? 'Rapid velocity influx' : 'Normal crowd flux'}</div>
+              <div className="text-xs font-bold text-slate-900 dark:text-white">
+                {surge ? "🚨 SURGE DETECTED" : "SURGE: CLEAR"}
+              </div>
+              <div className="text-[11px] text-slate-500 dark:text-slate-300">
+                {surge ? "Rapid velocity influx" : "Normal crowd flux"}
+              </div>
             </div>
           </div>
 
@@ -180,14 +228,20 @@ export const CrowdStatusPanel: React.FC = () => {
           <div
             className={`p-3 rounded-2xl border flex items-center gap-2.5 transition-all ${
               movement
-                ? 'bg-orange-500/20 dark:bg-orange-500/30 border-orange-500/50 text-orange-700 dark:text-orange-200 animate-pulse-glow shadow-sm'
-                : 'glass-panel-subtle text-slate-600 dark:text-slate-300'
+                ? "bg-orange-500/20 dark:bg-orange-500/30 border-orange-500/50 text-orange-700 dark:text-orange-200 animate-pulse-glow shadow-sm"
+                : "glass-panel-subtle text-slate-600 dark:text-slate-300"
             }`}
           >
-            <TrendingUp className={`w-5 h-5 ${movement ? 'text-orange-500 dark:text-orange-400' : 'text-slate-400'}`} />
+            <TrendingUp
+              className={`w-5 h-5 ${movement ? "text-orange-500 dark:text-orange-400" : "text-slate-400"}`}
+            />
             <div>
-              <div className="text-xs font-bold text-slate-900 dark:text-white">{movement ? '⚠️ ABNORMAL MOVEMENT' : 'FLOW: STEADY'}</div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-300">{movement ? 'Turbulent counterflow' : 'Laminar crowd flow'}</div>
+              <div className="text-xs font-bold text-slate-900 dark:text-white">
+                {movement ? "⚠️ ABNORMAL MOVEMENT" : "FLOW: STEADY"}
+              </div>
+              <div className="text-[11px] text-slate-500 dark:text-slate-300">
+                {movement ? "Turbulent counterflow" : "Laminar crowd flow"}
+              </div>
             </div>
           </div>
         </div>

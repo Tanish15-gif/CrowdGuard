@@ -1,4 +1,11 @@
-import React, { createContext, useContext, useEffect, useState, useMemo, useCallback } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  useMemo,
+  useCallback,
+} from "react";
 import {
   Location,
   CrowdReadingDto,
@@ -7,11 +14,10 @@ import {
   RiskEventDto,
   ConnectionStatus,
   ScenarioKind,
-} from '../types/contracts';
-import { createHubConnection } from '../services/hubConnection';
-import { apiClient } from '../services/api';
-import { audioService } from '../services/audioService';
-import { mockHubInstance } from '../services/mockHub';
+} from "../types/contracts";
+import { createHubConnection } from "../services/hubConnection";
+import { apiClient } from "../services/api";
+import { audioService } from "../services/audioService";
 
 interface HubContextType {
   connectionStatus: ConnectionStatus;
@@ -35,26 +41,35 @@ interface HubContextType {
 
 const HubContext = createContext<HubContextType | undefined>(undefined);
 
-export const HubProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [connectionStatus, setConnectionStatus] = useState<ConnectionStatus>('disconnected');
+export const HubProvider: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
+  const [connectionStatus, setConnectionStatus] =
+    useState<ConnectionStatus>("disconnected");
   const [locations, setLocations] = useState<Location[]>([]);
   const [selectedLocationId, setSelectedLocationId] = useState<number>(1);
-  const [latestReadings, setLatestReadings] = useState<Record<number, CrowdReadingDto>>({});
-  const [historyReadings, setHistoryReadings] = useState<Record<number, CrowdReadingDto[]>>({});
+  const [latestReadings, setLatestReadings] = useState<
+    Record<number, CrowdReadingDto>
+  >({});
+  const [historyReadings, setHistoryReadings] = useState<
+    Record<number, CrowdReadingDto[]>
+  >({});
   const [pendingAlerts, setPendingAlerts] = useState<AlertDto[]>([]);
   const [incidents, setIncidents] = useState<IncidentDto[]>([]);
-  const [latestRiskEvents, setLatestRiskEvents] = useState<Record<number, RiskEventDto>>({});
+  const [latestRiskEvents, setLatestRiskEvents] = useState<
+    Record<number, RiskEventDto>
+  >({});
   const [isMuted, setIsMuted] = useState<boolean>(() => audioService.isMuted());
 
-  const hubConnection = useMemo(() => createHubConnection(true), []);
+  const hubConnection = useMemo(() => createHubConnection(false), []);
 
-  // Initial Load from API & Mock Store
+  // Initial Load from API
   useEffect(() => {
     async function loadInitialData() {
       try {
         const [locs, alerts, incs] = await Promise.all([
           apiClient.getLocations(),
-          apiClient.getAlerts('PENDING'),
+          apiClient.getAlerts("PENDING"),
           apiClient.getIncidents(),
         ]);
         setLocations(locs);
@@ -68,26 +83,36 @@ export const HubProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           const initHistory: Record<number, CrowdReadingDto[]> = {};
           const initRisks: Record<number, RiskEventDto> = {};
 
-          for (const l of locs) {
-            const history = mockHubInstance.crowdReadings.filter((r) => r.locationId === l.locationId);
-            const latest = history[history.length - 1];
-            const risk = mockHubInstance.riskEvents.filter((r) => r.locationId === l.locationId).pop();
+          await Promise.all(
+            locs.map(async (l) => {
+              try {
+                const [reading, risk] = await Promise.all([
+                  apiClient.getLatestCrowdReading(l.locationId),
+                  apiClient.getLatestRiskEvent(l.locationId),
+                ]);
 
-            if (latest) {
-              initReadings[l.locationId] = latest;
-            }
-            initHistory[l.locationId] = history.length > 0 ? history : (latest ? [latest] : []);
-            if (risk) {
-              initRisks[l.locationId] = risk;
-            }
-          }
+                if (reading) {
+                  initReadings[l.locationId] = reading;
+                  initHistory[l.locationId] = [reading];
+                }
+                if (risk) {
+                  initRisks[l.locationId] = risk;
+                }
+              } catch (e) {
+                console.warn(
+                  `Could not load latest data for location ${l.locationId}:`,
+                  e,
+                );
+              }
+            }),
+          );
 
           setLatestReadings(initReadings);
           setHistoryReadings(initHistory);
           setLatestRiskEvents(initRisks);
         }
       } catch (err) {
-        console.error('Failed to load initial data:', err);
+        console.error("Failed to load initial API data:", err);
       }
     }
     loadInitialData();
@@ -110,14 +135,17 @@ export const HubProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       });
 
       // Sound notification based on risk level
-      if (reading.riskLevel === 'CRITICAL' || reading.riskLevel === 'HIGH') {
+      if (reading.riskLevel === "CRITICAL" || reading.riskLevel === "HIGH") {
         audioService.playAlert(reading.riskLevel);
       }
 
       // Refresh risk event
       apiClient.getLatestRiskEvent(reading.locationId).then((re) => {
         if (re) {
-          setLatestRiskEvents((prev) => ({ ...prev, [reading.locationId]: re }));
+          setLatestRiskEvents((prev) => ({
+            ...prev,
+            [reading.locationId]: re,
+          }));
         }
       });
     };
@@ -133,7 +161,9 @@ export const HubProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     const handleAlertAcknowledged = (data: unknown) => {
       const alert = data as AlertDto;
-      setPendingAlerts((prev) => prev.filter((a) => a.alertId !== alert.alertId));
+      setPendingAlerts((prev) =>
+        prev.filter((a) => a.alertId !== alert.alertId),
+      );
     };
 
     const handleIncidentCreated = (data: unknown) => {
@@ -147,26 +177,26 @@ export const HubProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const handleIncidentResolved = (data: unknown) => {
       const resolved = data as IncidentDto;
       setIncidents((prev) =>
-        prev.map((i) => (i.incidentId === resolved.incidentId ? resolved : i))
+        prev.map((i) => (i.incidentId === resolved.incidentId ? resolved : i)),
       );
     };
 
-    hubConnection.on('onConnectionStatusChanged', handleConnectionStatus);
-    hubConnection.on('onCrowdUpdate', handleCrowdUpdate);
-    hubConnection.on('onNewAlert', handleNewAlert);
-    hubConnection.on('onAlertAcknowledged', handleAlertAcknowledged);
-    hubConnection.on('onIncidentCreated', handleIncidentCreated);
-    hubConnection.on('onIncidentResolved', handleIncidentResolved);
+    hubConnection.on("onConnectionStatusChanged", handleConnectionStatus);
+    hubConnection.on("onCrowdUpdate", handleCrowdUpdate);
+    hubConnection.on("onNewAlert", handleNewAlert);
+    hubConnection.on("onAlertAcknowledged", handleAlertAcknowledged);
+    hubConnection.on("onIncidentCreated", handleIncidentCreated);
+    hubConnection.on("onIncidentResolved", handleIncidentResolved);
 
     hubConnection.start();
 
     return () => {
-      hubConnection.off('onConnectionStatusChanged', handleConnectionStatus);
-      hubConnection.off('onCrowdUpdate', handleCrowdUpdate);
-      hubConnection.off('onNewAlert', handleNewAlert);
-      hubConnection.off('onAlertAcknowledged', handleAlertAcknowledged);
-      hubConnection.off('onIncidentCreated', handleIncidentCreated);
-      hubConnection.off('onIncidentResolved', handleIncidentResolved);
+      hubConnection.off("onConnectionStatusChanged", handleConnectionStatus);
+      hubConnection.off("onCrowdUpdate", handleCrowdUpdate);
+      hubConnection.off("onNewAlert", handleNewAlert);
+      hubConnection.off("onAlertAcknowledged", handleAlertAcknowledged);
+      hubConnection.off("onIncidentCreated", handleIncidentCreated);
+      hubConnection.off("onIncidentResolved", handleIncidentResolved);
       hubConnection.stop();
     };
   }, [hubConnection]);
@@ -180,44 +210,131 @@ export const HubProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     try {
       await apiClient.acknowledgeAlert(alertId);
       setPendingAlerts((prev) => prev.filter((a) => a.alertId !== alertId));
-      const incs = await apiClient.getIncidents();
+      const [alerts, incs] = await Promise.all([
+        apiClient.getAlerts("PENDING"),
+        apiClient.getIncidents(),
+      ]);
+      setPendingAlerts(alerts);
       setIncidents(incs);
     } catch (err) {
-      console.error('Failed to acknowledge alert:', err);
+      console.error("Failed to acknowledge alert:", err);
     }
   }, []);
 
   const resolveIncident = useCallback(async (incidentId: number) => {
     try {
       await apiClient.resolveIncident(incidentId);
-      const incs = await apiClient.getIncidents();
+      const [alerts, incs] = await Promise.all([
+        apiClient.getAlerts("PENDING"),
+        apiClient.getIncidents(),
+      ]);
+      setPendingAlerts(alerts);
       setIncidents(incs);
     } catch (err) {
-      console.error('Failed to resolve incident:', err);
+      console.error("Failed to resolve incident:", err);
     }
   }, []);
 
   const simulateScenario = useCallback(
     async (kind: ScenarioKind, locationId?: number) => {
       const locId = locationId ?? selectedLocationId;
-      await hubConnection.invoke('simulateScenario', kind, locId);
+      const loc = locations.find((l) => l.locationId === locId);
+      const cap = loc?.zoneCapacity || 1000;
+
+      try {
+        if (kind === "normal") {
+          await apiClient.postCrowdReading({
+            locationId: locId,
+            crowdCount: 120,
+            crowdDensity: Number(((120 / cap) * 100).toFixed(1)),
+            surgeDetected: false,
+            movementAnomaly: false,
+            riskScore: 4.8,
+            riskLevel: "NORMAL",
+          });
+        } else if (kind === "high") {
+          await apiClient.postCrowdReading({
+            locationId: locId,
+            crowdCount: 640,
+            crowdDensity: Number(((640 / cap) * 100).toFixed(1)),
+            surgeDetected: false,
+            movementAnomaly: false,
+            riskScore: 68.0,
+            riskLevel: "HIGH",
+          });
+        } else if (kind === "surge") {
+          await apiClient.postCrowdReading({
+            locationId: locId,
+            crowdCount: 260,
+            crowdDensity: Number(((260 / cap) * 100).toFixed(1)),
+            surgeDetected: true,
+            movementAnomaly: true,
+            riskScore: 55.0,
+            riskLevel: "MODERATE",
+          });
+
+          setTimeout(async () => {
+            try {
+              await apiClient.postCrowdReading({
+                locationId: locId,
+                crowdCount: 540,
+                crowdDensity: Number(((540 / cap) * 100).toFixed(1)),
+                surgeDetected: true,
+                movementAnomaly: true,
+                riskScore: 72.0,
+                riskLevel: "HIGH",
+              });
+            } catch (err) {
+              console.error("Error in surge ramp step 2:", err);
+            }
+          }, 1000);
+
+          setTimeout(async () => {
+            try {
+              await apiClient.postCrowdReading({
+                locationId: locId,
+                crowdCount: 840,
+                crowdDensity: Number(((840 / cap) * 100).toFixed(1)),
+                surgeDetected: true,
+                movementAnomaly: true,
+                riskScore: 91.0,
+                riskLevel: "CRITICAL",
+              });
+            } catch (err) {
+              console.error("Error in surge ramp step 3:", err);
+            }
+          }, 2000);
+        } else if (kind === "critical") {
+          await apiClient.postCrowdReading({
+            locationId: locId,
+            crowdCount: 940,
+            crowdDensity: Number(((940 / cap) * 100).toFixed(1)),
+            surgeDetected: true,
+            movementAnomaly: true,
+            riskScore: 96.0,
+            riskLevel: "CRITICAL",
+          });
+        }
+      } catch (err) {
+        console.error("Failed to post scenario crowd reading:", err);
+      }
     },
-    [hubConnection, selectedLocationId]
+    [locations, selectedLocationId],
   );
 
   const selectedLocation = useMemo(
     () => locations.find((l) => l.locationId === selectedLocationId),
-    [locations, selectedLocationId]
+    [locations, selectedLocationId],
   );
 
   const selectedReading = useMemo(
     () => latestReadings[selectedLocationId],
-    [latestReadings, selectedLocationId]
+    [latestReadings, selectedLocationId],
   );
 
   const selectedRiskEvent = useMemo(
     () => latestRiskEvents[selectedLocationId],
-    [latestRiskEvents, selectedLocationId]
+    [latestRiskEvents, selectedLocationId],
   );
 
   return (
@@ -250,7 +367,7 @@ export const HubProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 export function useHub(): HubContextType {
   const context = useContext(HubContext);
   if (!context) {
-    throw new Error('useHub must be used within a HubProvider');
+    throw new Error("useHub must be used within a HubProvider");
   }
   return context;
 }
