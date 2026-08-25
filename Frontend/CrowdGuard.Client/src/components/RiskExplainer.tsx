@@ -42,7 +42,9 @@ export const RiskExplainer: React.FC = () => {
               <p className="text-xs text-slate-500 dark:text-slate-300 font-medium">
                 Backed by SQL Server RiskEvents table for{" "}
                 <strong className="text-purple-600 dark:text-purple-300">
-                  {selectedLocation?.locationName.split(" - ")[0] || "Zone"}
+                  {selectedLocation?.locationName
+                    .replace(/Gate/gi, "Zone")
+                    .split(" - ")[0] || "Zone"}
                 </strong>
               </p>
             </div>

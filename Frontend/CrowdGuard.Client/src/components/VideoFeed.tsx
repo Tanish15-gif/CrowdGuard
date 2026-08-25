@@ -374,8 +374,9 @@ export const VideoFeed: React.FC = () => {
               </span>
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-300 truncate font-medium">
-              {selectedLocation?.locationName || "Gate 1 - North Concourse"} ·
-              YOLOv11s + ByteTrack Feed
+              {selectedLocation?.locationName.replace(/Gate/gi, "Zone") ||
+                "Zone 1 - North Concourse"}{" "}
+              · YOLOv11s + ByteTrack Feed
             </p>
           </div>
         </div>
@@ -553,7 +554,10 @@ export const VideoFeed: React.FC = () => {
           <Scan className="w-4 h-4 text-blue-400" />
           <span className="font-bold">
             CAM-0{selectedLocation?.locationId || 1} ·{" "}
-            {selectedLocation?.locationName.split("-")[0] || "GATE 1"}
+            {selectedLocation?.locationName
+              .replace(/Gate/gi, "ZONE")
+              .split("-")[0]
+              .trim() || "ZONE 1"}
           </span>
         </div>
 

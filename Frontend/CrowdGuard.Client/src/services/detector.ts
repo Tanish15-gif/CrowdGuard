@@ -658,7 +658,7 @@ export class ConcourseBlueprintEngine {
     ctx.font = "700 10px JetBrains Mono, monospace";
     ctx.fillStyle = "#00f0ff";
     ctx.fillText(
-      "📐 DIGITAL TWIN // MANCHESTER TRAM CONCOURSE (GATE 1)",
+      "📐 DIGITAL TWIN // MANCHESTER TRAM CONCOURSE (ZONE 1)",
       20,
       25,
     );

@@ -11,11 +11,13 @@ namespace CrowdGuard.Api.Services;
 public class AlertService : IAlertService
 {
     private readonly IAlertRepository _alertRepo;
+    private readonly IIncidentRepository _incidentRepo;
     private readonly IHubContext<CrowdHub> _hub;
 
-    public AlertService(IAlertRepository alertRepo, IHubContext<CrowdHub> hub)
+    public AlertService(IAlertRepository alertRepo, IIncidentRepository incidentRepo, IHubContext<CrowdHub> hub)
     {
         _alertRepo = alertRepo;
+        _incidentRepo = incidentRepo;
         _hub = hub;
     }
 
@@ -36,6 +38,27 @@ public class AlertService : IAlertService
         await _alertRepo.SaveChangesAsync();
 
         await _hub.Clients.All.SendAsync("onAlertAcknowledged", alert);
+
+        var incidents = await _incidentRepo.GetAllAsync();
+        var existing = incidents.FirstOrDefault(i => i.AlertId == alertId);
+        if (existing == null)
+        {
+            var count = await _incidentRepo.GetCountAsync() + 1;
+            var incident = new Incident
+            {
+                IncidentCode = $"CG-{count:D3}",
+                LocationId = alert.LocationId,
+                AlertId = alert.AlertId,
+                RiskLevel = alert.RiskLevel,
+                Status = "ACTIVE",
+                CreatedAt = DateTime.UtcNow
+            };
+            await _incidentRepo.AddAsync(incident);
+            await _incidentRepo.SaveChangesAsync();
+
+            await _hub.Clients.All.SendAsync("onIncidentCreated", incident);
+        }
+
         return alert;
     }
 }

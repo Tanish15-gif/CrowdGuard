@@ -1,39 +1,67 @@
-import React from 'react';
-import { Map, MapPin, Zap, TrendingUp, Info } from 'lucide-react';
-import { useHub } from '../context/HubContext';
-import { Location, RiskLevel } from '../types/contracts';
+import React from "react";
+import { Map, MapPin, Zap, TrendingUp, Info } from "lucide-react";
+import { useHub } from "../context/HubContext";
+import { Location, RiskLevel } from "../types/contracts";
 
 export const GateMap: React.FC = () => {
-  const { locations, selectedLocationId, setSelectedLocationId, latestReadings } = useHub();
+  const {
+    locations,
+    selectedLocationId,
+    setSelectedLocationId,
+    latestReadings,
+  } = useHub();
 
-  const getCoordinates = (loc: Location, index: number): { x: number; y: number } => {
-    if (loc.latitude !== null && loc.longitude !== null) {
-      return {
-        x: 100 + ((loc.longitude + 180) / 360) * 400,
-        y: 80 + ((90 - loc.latitude) / 180) * 240,
-      };
-    }
-    const fallbackCoords: Record<number, { x: number; y: number }> = {
-      1: { x: 300, y: 70 },
-      2: { x: 500, y: 160 },
-      3: { x: 300, y: 250 },
-      4: { x: 100, y: 160 },
+  const getCoordinates = (
+    loc: Location,
+    index: number,
+  ): { x: number; y: number } => {
+    // Facility architectural floorplan coordinates for station gates
+    const facilityLayout: Record<number, { x: number; y: number }> = {
+      1: { x: 300, y: 70 }, // North Gate 1
+      2: { x: 490, y: 160 }, // East Gate 2
+      3: { x: 300, y: 250 }, // South Gate 3
+      4: { x: 110, y: 160 }, // West Gate 4
     };
-    return fallbackCoords[loc.locationId] || { x: 120 + index * 100, y: 160 };
+    return (
+      facilityLayout[loc.locationId] || { x: 120 + (index % 4) * 110, y: 160 }
+    );
   };
 
-  const getRiskColor = (level: RiskLevel = 'NORMAL') => {
+  const getRiskColor = (level: RiskLevel = "NORMAL") => {
     switch (level) {
-      case 'CRITICAL': return { stroke: '#ef4444', fill: 'rgba(239, 68, 68, 0.45)', text: 'text-red-500' };
-      case 'HIGH': return { stroke: '#f97316', fill: 'rgba(249, 115, 22, 0.45)', text: 'text-orange-500' };
-      case 'MODERATE': return { stroke: '#f59e0b', fill: 'rgba(245, 158, 11, 0.45)', text: 'text-amber-500' };
-      case 'NORMAL':
-      default: return { stroke: '#10b981', fill: 'rgba(16, 185, 129, 0.45)', text: 'text-emerald-500' };
+      case "CRITICAL":
+        return {
+          stroke: "#ef4444",
+          fill: "rgba(239, 68, 68, 0.45)",
+          text: "text-red-500",
+        };
+      case "HIGH":
+        return {
+          stroke: "#f97316",
+          fill: "rgba(249, 115, 22, 0.45)",
+          text: "text-orange-500",
+        };
+      case "MODERATE":
+        return {
+          stroke: "#f59e0b",
+          fill: "rgba(245, 158, 11, 0.45)",
+          text: "text-amber-500",
+        };
+      case "NORMAL":
+      default:
+        return {
+          stroke: "#10b981",
+          fill: "rgba(16, 185, 129, 0.45)",
+          text: "text-emerald-500",
+        };
     }
   };
 
-  const activeLoc = locations.find((l) => l.locationId === selectedLocationId) || locations[0];
-  const activeReading = activeLoc ? latestReadings[activeLoc.locationId] : undefined;
+  const activeLoc =
+    locations.find((l) => l.locationId === selectedLocationId) || locations[0];
+  const activeReading = activeLoc
+    ? latestReadings[activeLoc.locationId]
+    : undefined;
 
   return (
     <div className="glass-panel rounded-3xl p-5 flex flex-col justify-between h-full shadow-xl">
@@ -44,7 +72,9 @@ export const GateMap: React.FC = () => {
               <Map className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-sm text-slate-900 dark:text-white tracking-wide">AFFECTED LOCATION IDENTIFICATION</h3>
+              <h3 className="font-extrabold text-sm text-slate-900 dark:text-white tracking-wide">
+                AFFECTED LOCATION IDENTIFICATION
+              </h3>
               <p className="text-xs text-slate-500 dark:text-slate-300 font-medium">
                 Spatial Zone Map (Deterministic Grid Fallback for Null GPS)
               </p>
@@ -53,7 +83,8 @@ export const GateMap: React.FC = () => {
 
           <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 font-bold bg-slate-100 dark:bg-slate-900/80 px-2.5 py-1 rounded-xl border border-slate-200 dark:border-white/10">
             <span className="flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Normal
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />{" "}
+              Normal
             </span>
             <span className="flex items-center gap-1">
               <span className="w-2.5 h-2.5 rounded-full bg-amber-500" /> Mod
@@ -118,7 +149,7 @@ export const GateMap: React.FC = () => {
             {locations.map((loc, idx) => {
               const coords = getCoordinates(loc, idx);
               const reading = latestReadings[loc.locationId];
-              const riskLevel = reading?.riskLevel || 'NORMAL';
+              const riskLevel = reading?.riskLevel || "NORMAL";
               const colors = getRiskColor(riskLevel);
               const isSelected = loc.locationId === selectedLocationId;
 
@@ -152,8 +183,15 @@ export const GateMap: React.FC = () => {
                     strokeWidth={isSelected ? 3.5 : 2.5}
                   />
 
-                  {/* Gate Number Badge */}
-                  <circle cx={coords.x} cy={coords.y} r="13" fill="#020617" stroke="#ffffff" strokeWidth="1" />
+                  {/* Zone Number Badge */}
+                  <circle
+                    cx={coords.x}
+                    cy={coords.y}
+                    r="13"
+                    fill="#020617"
+                    stroke="#ffffff"
+                    strokeWidth="1"
+                  />
                   <text
                     x={coords.x}
                     y={coords.y + 4}
@@ -163,7 +201,7 @@ export const GateMap: React.FC = () => {
                     fontWeight="900"
                     fontFamily="monospace"
                   >
-                    G{loc.locationId}
+                    Z{loc.locationId}
                   </text>
 
                   {/* Label Box */}
@@ -185,7 +223,8 @@ export const GateMap: React.FC = () => {
                     fontWeight="bold"
                     fontFamily="sans-serif"
                   >
-                    {loc.locationName.split(' - ')[0]} · {reading?.crowdCount ?? 0} ppl
+                    {loc.locationName.replace(/Gate/gi, "Zone").split(" - ")[0]}{" "}
+                    · {reading?.crowdCount ?? 0} ppl
                   </text>
                 </g>
               );
@@ -193,23 +232,32 @@ export const GateMap: React.FC = () => {
           </svg>
         </div>
 
-        {/* Detail Inspection Card for Selected Gate */}
+        {/* Detail Inspection Card for Selected Zone */}
         {activeLoc && (
           <div className="mt-3 p-3.5 rounded-2xl glass-panel-subtle flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2.5">
               <MapPin className="w-4 h-4 text-blue-500 dark:text-blue-400" />
               <div>
-                <strong className="text-slate-900 dark:text-white text-sm">{activeLoc.locationName}</strong>
+                <strong className="text-slate-900 dark:text-white text-sm">
+                  {activeLoc.locationName.replace(/Gate/gi, "Zone")}
+                </strong>
                 <span className="text-slate-500 dark:text-slate-300 block text-xs">
-                  GPS Coordinates: {activeLoc.latitude !== null ? `${activeLoc.latitude}, ${activeLoc.longitude}` : 'Fallback Grid Vector'}
+                  {typeof activeLoc.latitude === "number" &&
+                  typeof activeLoc.longitude === "number"
+                    ? `GPS Coordinates: ${activeLoc.latitude.toFixed(4)}° N, ${activeLoc.longitude.toFixed(4)}° E`
+                    : `Station Concourse Sector: Zone Z-${activeLoc.locationId}`}
                 </span>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
               <div>
-                <span className="text-xs text-slate-500 dark:text-slate-300 font-medium">Risk Score:</span>
-                <strong className="ml-1 text-amber-600 dark:text-amber-400 font-mono text-sm">{activeReading?.riskScore ?? 0}/100</strong>
+                <span className="text-xs text-slate-500 dark:text-slate-300 font-medium">
+                  Risk Score:
+                </span>
+                <strong className="ml-1 text-amber-600 dark:text-amber-400 font-mono text-sm">
+                  {activeReading?.riskScore ?? 0}/100
+                </strong>
               </div>
               {activeReading?.surgeDetected && (
                 <span className="px-2.5 py-1 rounded-full bg-red-500/20 text-red-700 dark:text-red-200 border border-red-500/40 text-xs font-black flex items-center gap-1">
@@ -228,7 +276,10 @@ export const GateMap: React.FC = () => {
 
       <div className="mt-3 pt-3 border-t border-slate-200 dark:border-white/10 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 font-medium">
         <Info className="w-4 h-4 text-blue-500 dark:text-blue-400" />
-        <span>Spatial identification activates prioritized evacuation corridors upon alert</span>
+        <span>
+          Spatial identification activates prioritized evacuation corridors upon
+          alert
+        </span>
       </div>
     </div>
   );
