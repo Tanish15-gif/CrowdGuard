@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root, .dark {
+    --bg-page: #020617;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-subtle: #cbd5e1;
+    --glass-bg: rgba(15, 23, 42, 0.90);
+    --glass-border: rgba(59, 130, 246, 0.28);
+    --glass-subtle-bg: rgba(30, 41, 59, 0.75);
+    --glass-subtle-border: rgba(255, 255, 255, 0.12);
+    --glass-btn-bg: rgba(30, 41, 59, 0.85);
+    --glass-btn-hover: rgba(51, 65, 85, 0.95);
+    --glass-btn-border: rgba(255, 255, 255, 0.2);
+    --card-inner-bg: rgba(2, 6, 23, 0.65);
+    --card-inner-border: rgba(255, 255, 255, 0.1);
+    --shadow-panel: 0 12px 40px -8px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  .light {
+    --bg-page: #f1f5f9;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-subtle: #334155;
+    --glass-bg: rgba(255, 255, 255, 0.95);
+    --glass-border: rgba(203, 213, 225, 0.95);
+    --glass-subtle-bg: rgba(241, 245, 249, 0.95);
+    --glass-subtle-border: rgba(203, 213, 225, 0.9);
+    --glass-btn-bg: rgba(255, 255, 255, 0.95);
+    --glass-btn-hover: rgba(241, 245, 249, 1);
+    --glass-btn-border: rgba(203, 213, 225, 1);
+    --card-inner-bg: #ffffff;
+    --card-inner-border: #e2e8f0;
+    --shadow-panel: 0 10px 30px -5px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.06);
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-feature-settings: "rlig" 1, "calt" 1;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Dynamic Glassmorphism Panels */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-panel);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-panel-subtle {
+  background: var(--glass-subtle-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-subtle-border);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.glass-button {
+  background: var(--glass-btn-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-btn-border);
+  transition: all 0.2s ease-in-out;
+}
+
+.glass-button:hover {
+  background: var(--glass-btn-hover);
+  border-color: rgba(59, 130, 246, 0.6);
+  transform: translateY(-1px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+::-webkit-scrollbar-thumb {
+  background: #64748b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Glowing text utilities */
+.glow-blue {
+  text-shadow: 0 0 16px rgba(59, 130, 246, 0.8);
+}
+.glow-red {
+  text-shadow: 0 0 18px rgba(239, 68, 68, 0.85);
+}
+.glow-green {
+  text-shadow: 0 0 16px rgba(16, 185, 129, 0.8);
+}
+.glow-amber {
+  text-shadow: 0 0 16px rgba(245, 158, 11, 0.8);
+}
