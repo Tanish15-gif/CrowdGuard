@@ -68,14 +68,14 @@ export const GateMap: React.FC = () => {
       <div>
         <div className="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-slate-200 dark:border-white/10">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/20 border border-blue-400/40 text-blue-500 dark:text-blue-400 shadow-sm">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-500/20 border border-teal-400/40 text-teal-500 dark:text-teal-400 shadow-sm">
               <Map className="w-5 h-5" />
             </div>
             <div>
               <h3 className="font-extrabold text-sm text-slate-900 dark:text-white tracking-wide">
                 AFFECTED LOCATION IDENTIFICATION
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-300 font-medium">
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                 Spatial Zone Map (Deterministic Grid Fallback for Null GPS)
               </p>
             </div>
@@ -111,8 +111,8 @@ export const GateMap: React.FC = () => {
               cy="160"
               rx="180"
               ry="90"
-              fill="rgba(30, 41, 59, 0.5)"
-              stroke="rgba(59, 130, 246, 0.4)"
+              fill="rgba(20, 184, 166, 0.08)"
+              stroke="rgba(20, 184, 166, 0.4)"
               strokeWidth="2.5"
               strokeDasharray="6 4"
             />
@@ -122,7 +122,7 @@ export const GateMap: React.FC = () => {
               cy="160"
               rx="110"
               ry="55"
-              fill="rgba(15, 23, 42, 0.9)"
+              fill="rgba(10, 22, 40, 0.9)"
               stroke="rgba(255, 255, 255, 0.15)"
               strokeWidth="2"
             />
@@ -141,7 +141,7 @@ export const GateMap: React.FC = () => {
             {/* Connecting Pathways between Gates */}
             <path
               d="M 300 70 L 300 105 M 500 160 L 410 160 M 300 250 L 300 215 M 100 160 L 190 160"
-              stroke="rgba(59, 130, 246, 0.5)"
+              stroke="rgba(20, 184, 166, 0.5)"
               strokeWidth="3"
             />
 

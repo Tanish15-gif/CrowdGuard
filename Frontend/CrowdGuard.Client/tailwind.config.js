@@ -13,13 +13,21 @@ export default {
         card: 'var(--card)',
         'card-foreground': 'var(--card-foreground)',
         primary: {
-          DEFAULT: '#3b82f6',
+          DEFAULT: '#14b8a6',
           foreground: '#ffffff',
-          50: '#eff6ff',
-          100: '#dbeafe',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
+          50: '#f0fdfa',
+          100: '#ccfbf1',
+          500: '#14b8a6',
+          600: '#0d9488',
+          700: '#0f766e',
+        },
+        cyber: {
+          teal: '#14b8a6',
+          emerald: '#10b981',
+          cyan: '#06b6d4',
+          mint: '#34d399',
+          dark: '#030a14',
+          card: '#0a1628',
         },
         risk: {
           normal: '#10b981',
@@ -28,8 +36,8 @@ export default {
           critical: '#ef4444',
         },
         slate: {
-          850: '#111827',
-          900: '#0f172a',
+          850: '#0d1527',
+          900: '#081020',
           950: '#030712',
         }
       },
@@ -49,14 +57,14 @@ export default {
         }
       },
       boxShadow: {
-        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
-        'glass-hover': '0 12px 40px 0 rgba(0, 0, 0, 0.5)',
-        'neon-blue': '0 0 15px rgba(59, 130, 246, 0.5)',
+        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.45)',
+        'glass-hover': '0 12px 40px 0 rgba(0, 0, 0, 0.6)',
+        'neon-teal': '0 0 18px rgba(20, 184, 166, 0.6)',
+        'neon-emerald': '0 0 18px rgba(16, 185, 129, 0.6)',
+        'neon-cyan': '0 0 18px rgba(6, 182, 212, 0.6)',
         'neon-red': '0 0 20px rgba(239, 68, 68, 0.6)',
-        'neon-green': '0 0 15px rgba(16, 185, 129, 0.5)',
       }
     },
   },
   plugins: [],
 }
-

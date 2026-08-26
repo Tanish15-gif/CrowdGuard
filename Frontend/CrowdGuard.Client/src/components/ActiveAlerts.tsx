@@ -97,7 +97,7 @@ export const ActiveAlerts: React.FC = () => {
                       <span
                         className={`text-xs font-black uppercase tracking-wide ${isCritical ? "text-red-700 dark:text-red-300" : "text-orange-700 dark:text-orange-300"}`}
                       >
-                        🚨 [{alert.riskLevel}] CROWD ALERT
+                        [{alert.riskLevel}] CROWD ALERT
                       </span>
                     </div>
                     <span className="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-1 font-mono font-bold">

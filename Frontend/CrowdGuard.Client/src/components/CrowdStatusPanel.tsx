@@ -78,14 +78,14 @@ export const CrowdStatusPanel: React.FC = () => {
         {/* Header */}
         <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200 dark:border-white/10">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/20 border border-blue-400/40 text-blue-500 dark:text-blue-400 shadow-sm">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-500/20 border border-teal-400/40 text-teal-500 dark:text-teal-400 shadow-sm">
               <Activity className="w-5 h-5" />
             </div>
             <div>
               <h3 className="font-extrabold text-sm text-slate-900 dark:text-white tracking-wide">
                 ZONE CROWD TELEMETRY
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-300 font-medium">
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                 SignalR Real-Time Telemetry Stream
               </p>
             </div>
@@ -106,39 +106,39 @@ export const CrowdStatusPanel: React.FC = () => {
         {/* 3 Metric Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
           {/* 1. Crowd Count */}
-          <div className="glass-panel-subtle p-3.5 rounded-2xl relative overflow-hidden">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+          <div className="glass-panel-subtle p-3.5 rounded-2xl relative overflow-hidden border border-slate-200 dark:border-white/10">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
               <span>Crowd Count</span>
-              <Users className="w-4 h-4 text-blue-500 dark:text-blue-400" />
+              <Users className="w-4 h-4 text-teal-500 dark:text-teal-400" />
             </div>
             <div className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight font-mono">
               {count}
-              <span className="text-xs text-slate-500 dark:text-slate-300 font-sans ml-1">
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-sans ml-1">
                 people
               </span>
             </div>
-            <div className="mt-1 text-xs text-slate-500 dark:text-slate-300 flex items-center gap-1">
+            <div className="mt-1 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1">
               <span>Cap: {capacity}</span>
               <span className="text-slate-400">·</span>
-              <span className="text-blue-600 dark:text-blue-400 font-bold">
+              <span className="text-teal-600 dark:text-teal-400 font-bold">
                 {capacityPercent}% full
               </span>
             </div>
           </div>
 
           {/* 2. Crowd Density */}
-          <div className="glass-panel-subtle p-3.5 rounded-2xl relative overflow-hidden">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+          <div className="glass-panel-subtle p-3.5 rounded-2xl relative overflow-hidden border border-slate-200 dark:border-white/10">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
               <span>Density Rate</span>
               <Gauge className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
             </div>
             <div className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight font-mono">
               {density}
-              <span className="text-xs text-slate-500 dark:text-slate-300 font-sans ml-1">
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-sans ml-1">
                 %
               </span>
             </div>
-            <div className="mt-1 text-xs text-slate-500 dark:text-slate-300 flex items-center gap-1">
+            <div className="mt-1 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1">
               <span>
                 Limit:{" "}
                 <strong className="text-slate-700 dark:text-slate-200">
@@ -171,7 +171,7 @@ export const CrowdStatusPanel: React.FC = () => {
         </div>
 
         {/* Capacity Progress Bar */}
-        <div className="glass-panel-subtle p-4 rounded-2xl mb-4">
+        <div className="glass-panel-subtle p-4 rounded-2xl mb-4 border border-slate-200 dark:border-white/10">
           <div className="flex items-center justify-between text-xs mb-2">
             <span className="text-slate-700 dark:text-slate-200 font-bold">
               Zone Capacity Occupancy
@@ -180,7 +180,7 @@ export const CrowdStatusPanel: React.FC = () => {
               {count} / {capacity} ({capacityPercent}%)
             </span>
           </div>
-          <div className="h-3.5 w-full bg-slate-200 dark:bg-slate-950 rounded-full overflow-hidden p-0.5 border border-slate-300 dark:border-white/15">
+          <div className="h-3 w-full bg-slate-200 dark:bg-slate-950 rounded-full overflow-hidden p-0.5 border border-slate-300 dark:border-white/15">
             <div
               className={`h-full rounded-full transition-all duration-500 ${
                 capacityPercent >= 85
@@ -199,7 +199,7 @@ export const CrowdStatusPanel: React.FC = () => {
 
       {/* Anomaly & Status Tags Bottom Row */}
       <div className="pt-3 border-t border-slate-200 dark:border-white/10">
-        <div className="text-xs font-extrabold text-slate-500 dark:text-slate-300 uppercase tracking-wider mb-2">
+        <div className="text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
           Safety State & Behavioral Flags
         </div>
         <div className="grid grid-cols-2 gap-2.5">
@@ -208,7 +208,7 @@ export const CrowdStatusPanel: React.FC = () => {
             className={`p-3 rounded-2xl border flex items-center gap-2.5 transition-all ${
               surge
                 ? "bg-red-500/20 dark:bg-red-500/30 border-red-500/50 text-red-700 dark:text-red-200 animate-pulse-glow shadow-sm"
-                : "glass-panel-subtle text-slate-600 dark:text-slate-300"
+                : "glass-panel-subtle text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10"
             }`}
           >
             <Zap
@@ -216,9 +216,9 @@ export const CrowdStatusPanel: React.FC = () => {
             />
             <div>
               <div className="text-xs font-bold text-slate-900 dark:text-white">
-                {surge ? "🚨 SURGE DETECTED" : "SURGE: CLEAR"}
+                {surge ? "SURGE DETECTED" : "SURGE: CLEAR"}
               </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-300">
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">
                 {surge ? "Rapid velocity influx" : "Normal crowd flux"}
               </div>
             </div>
@@ -229,7 +229,7 @@ export const CrowdStatusPanel: React.FC = () => {
             className={`p-3 rounded-2xl border flex items-center gap-2.5 transition-all ${
               movement
                 ? "bg-orange-500/20 dark:bg-orange-500/30 border-orange-500/50 text-orange-700 dark:text-orange-200 animate-pulse-glow shadow-sm"
-                : "glass-panel-subtle text-slate-600 dark:text-slate-300"
+                : "glass-panel-subtle text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10"
             }`}
           >
             <TrendingUp
@@ -237,9 +237,9 @@ export const CrowdStatusPanel: React.FC = () => {
             />
             <div>
               <div className="text-xs font-bold text-slate-900 dark:text-white">
-                {movement ? "⚠️ ABNORMAL MOVEMENT" : "FLOW: STEADY"}
+                {movement ? "ABNORMAL MOVEMENT" : "FLOW: STEADY"}
               </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-300">
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">
                 {movement ? "Turbulent counterflow" : "Laminar crowd flow"}
               </div>
             </div>

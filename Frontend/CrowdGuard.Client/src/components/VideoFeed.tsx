@@ -362,7 +362,7 @@ export const VideoFeed: React.FC = () => {
       {/* Header with Camera Title & Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-200 dark:border-white/10">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/20 border border-blue-400/40 text-blue-500 dark:text-blue-400 shadow-sm">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-500/20 border border-teal-400/40 text-teal-500 dark:text-teal-400 shadow-sm">
             <Camera className="w-5 h-5" />
           </div>
           <div>
@@ -373,7 +373,7 @@ export const VideoFeed: React.FC = () => {
                 LIVE REC
               </span>
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-300 truncate font-medium">
+            <p className="text-xs text-slate-500 dark:text-slate-400 truncate font-medium">
               {selectedLocation?.locationName.replace(/Gate/gi, "Zone") ||
                 "Zone 1 - North Concourse"}{" "}
               · YOLOv11s + ByteTrack Feed
@@ -390,20 +390,20 @@ export const VideoFeed: React.FC = () => {
             }}
             className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 ${
               feedMode === "live"
-                ? "bg-blue-600 text-white shadow-md shadow-blue-500/40"
+                ? "bg-teal-600 text-white shadow-md shadow-teal-500/40"
                 : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
             }`}
             title="Real-time live YOLO detection stream from Python"
           >
             <Zap className="w-3.5 h-3.5 text-amber-300 animate-pulse" />
-            <span>Live AI Stream</span>
+            <span>Live Stream</span>
           </button>
 
           <button
             onClick={() => setFeedMode("video")}
             className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 ${
               feedMode === "video"
-                ? "bg-blue-600 text-white shadow-md shadow-blue-500/40"
+                ? "bg-teal-600 text-white shadow-md shadow-teal-500/40"
                 : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
             }`}
             title="Pre-recorded CCTV camera video footage"
@@ -415,7 +415,7 @@ export const VideoFeed: React.FC = () => {
             onClick={() => setFeedMode("blueprint")}
             className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 ${
               feedMode === "blueprint"
-                ? "bg-blue-600 text-white shadow-md shadow-blue-500/40"
+                ? "bg-teal-600 text-white shadow-md shadow-teal-500/40"
                 : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
             }`}
             title="Architectural CAD Digital Twin Blueprint of the Tram Concourse"
@@ -428,7 +428,7 @@ export const VideoFeed: React.FC = () => {
             onClick={() => setFeedMode("webcam")}
             className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 ${
               feedMode === "webcam"
-                ? "bg-blue-600 text-white shadow-md shadow-blue-500/40"
+                ? "bg-teal-600 text-white shadow-md shadow-teal-500/40"
                 : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
             }`}
             title="Direct live browser webcam"
@@ -458,7 +458,7 @@ export const VideoFeed: React.FC = () => {
 
       {webcamError && (
         <div className="mb-3 px-3.5 py-2 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-800 dark:text-amber-200 text-xs font-medium flex items-center gap-2">
-          <span>⚠️ {webcamError}</span>
+          <span>{webcamError}</span>
         </div>
       )}
 
@@ -495,7 +495,7 @@ export const VideoFeed: React.FC = () => {
             <div className="flex items-center gap-2 mt-2">
               <button
                 onClick={handleRetryLiveStream}
-                className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-md transition-all"
+                className="px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-md transition-all"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Retry Stream</span>
@@ -550,8 +550,8 @@ export const VideoFeed: React.FC = () => {
 
         {/* Tactical HUD Overlay Elements */}
         {/* Top Left Watermark */}
-        <div className="absolute top-3.5 left-3.5 z-20 pointer-events-none bg-slate-950/85 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/20 text-xs font-mono text-white flex items-center gap-2 shadow-lg">
-          <Scan className="w-4 h-4 text-blue-400" />
+        <div className="absolute top-3.5 left-3.5 z-20 pointer-events-none bg-slate-950/85 backdrop-blur-md px-3 py-1.5 rounded-xl border border-teal-500/30 text-xs font-mono text-white flex items-center gap-2 shadow-lg">
+          <Scan className="w-4 h-4 text-teal-400" />
           <span className="font-bold">
             CAM-0{selectedLocation?.locationId || 1} ·{" "}
             {selectedLocation?.locationName

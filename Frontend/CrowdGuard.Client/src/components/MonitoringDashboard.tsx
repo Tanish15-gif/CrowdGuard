@@ -11,7 +11,8 @@ import { RiskExplainer } from "./RiskExplainer";
 import { IncidentLog } from "./IncidentLog";
 import { Heatmap } from "./Heatmap";
 import { ScopeSection } from "./ScopeSection";
-import { Eye, TrendingUp, Map, Bell } from "lucide-react";
+import { AIChatbot } from "./AIChatbot";
+import { LayoutGrid, Video, TrendingUp, Map, AlertOctagon } from "lucide-react";
 
 export const MonitoringDashboard: React.FC = () => {
   const [isScopeModalOpen, setIsScopeModalOpen] = useState(false);
@@ -20,142 +21,198 @@ export const MonitoringDashboard: React.FC = () => {
   >("all");
 
   return (
-    <div className="min-h-screen bg-slate-100 dark:bg-[#020617] text-slate-900 dark:text-slate-100 flex flex-col selection:bg-blue-500 selection:text-white transition-colors duration-200">
-      {/* Top Bar */}
+    <div className="min-h-screen w-full bg-slate-100 dark:bg-[#020617] text-slate-900 dark:text-slate-100 flex flex-col selection:bg-blue-500 selection:text-white transition-colors duration-200">
+      {/* Edge-to-Edge Top Navigation Bar */}
       <TopBar onOpenScopeModal={() => setIsScopeModalOpen(true)} />
 
-      {/* Main Command Center Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-        {/* Header Actions Bar: Location Selector & Quick Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-2 border-b border-slate-200 dark:border-white/10">
+      {/* Main Command Center Container - Edge to Edge Full Screen Layout */}
+      <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-5 space-y-5">
+        {/* Header Actions Bar: Zone Selector & Tactical Filter Tabs */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-slate-200 dark:border-white/10">
           <div className="flex items-center gap-3">
             <LocationSelector />
           </div>
 
           {/* Quick Section View Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-1.5 bg-slate-200 dark:bg-slate-900/90 p-1.5 rounded-2xl border border-slate-300 dark:border-white/15 text-xs shadow-inner">
+          <div className="flex flex-wrap items-center gap-1.5 bg-slate-200/80 dark:bg-slate-900/90 p-1.5 rounded-2xl border border-slate-300 dark:border-white/15 text-xs shadow-inner">
             <button
               onClick={() => setActiveTab("all")}
-              className={`px-3 py-1.5 rounded-xl font-bold transition-all ${
+              className={`px-3.5 py-1.5 rounded-xl font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === "all"
-                  ? "bg-blue-600 text-white shadow-md shadow-blue-500/30"
+                  ? "bg-teal-600 text-white shadow-md shadow-teal-500/30"
                   : "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
-              All Sections
+              <LayoutGrid className="w-3.5 h-3.5" />
+              <span>Overview</span>
             </button>
             <button
               onClick={() => setActiveTab("camera")}
-              className={`px-3 py-1.5 rounded-xl font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-3.5 py-1.5 rounded-xl font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === "camera"
-                  ? "bg-blue-600 text-white shadow-md shadow-blue-500/30"
+                  ? "bg-teal-600 text-white shadow-md shadow-teal-500/30"
                   : "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
-              <Eye className="w-3.5 h-3.5" />
-              <span>Camera & Telemetry</span>
+              <Video className="w-3.5 h-3.5" />
+              <span>Live Vision & Telemetry</span>
             </button>
             <button
               onClick={() => setActiveTab("analytics")}
-              className={`px-3 py-1.5 rounded-xl font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-3.5 py-1.5 rounded-xl font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === "analytics"
-                  ? "bg-blue-600 text-white shadow-md shadow-blue-500/30"
+                  ? "bg-teal-600 text-white shadow-md shadow-teal-500/30"
                   : "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
               <TrendingUp className="w-3.5 h-3.5" />
-              <span>Trends</span>
+              <span>Trends & Analytics</span>
             </button>
             <button
               onClick={() => setActiveTab("map")}
-              className={`px-3 py-1.5 rounded-xl font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-3.5 py-1.5 rounded-xl font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === "map"
-                  ? "bg-blue-600 text-white shadow-md shadow-blue-500/30"
+                  ? "bg-teal-600 text-white shadow-md shadow-teal-500/30"
                   : "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
               <Map className="w-3.5 h-3.5" />
-              <span>Map & Heatmap</span>
+              <span>Spatial Map & Heatmap</span>
             </button>
             <button
               onClick={() => setActiveTab("alerts")}
-              className={`px-3 py-1.5 rounded-xl font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-3.5 py-1.5 rounded-xl font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === "alerts"
-                  ? "bg-blue-600 text-white shadow-md shadow-blue-500/30"
+                  ? "bg-teal-600 text-white shadow-md shadow-teal-500/30"
                   : "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
-              <Bell className="w-3.5 h-3.5" />
-              <span>Alerts & Log</span>
+              <AlertOctagon className="w-3.5 h-3.5" />
+              <span>Incidents & Alerts</span>
             </button>
           </div>
         </div>
 
-        {/* Row 1: Two-Column — Live Video Feed with YOLO Overlay | Crowd Status Panel */}
-        {(activeTab === "all" || activeTab === "camera") && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-7">
-              <VideoFeed />
+        {/* VIEW 1: All Sections / Command Center Overview */}
+        {activeTab === "all" && (
+          <div className="space-y-5 animate-in fade-in duration-200">
+            {/* Row 1: Live Video Feed (7 Cols) + Zone Crowd Telemetry (5 Cols) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <div className="lg:col-span-7 xl:col-span-7 2xl:col-span-8 flex flex-col">
+                <VideoFeed />
+              </div>
+              <div className="lg:col-span-5 xl:col-span-5 2xl:col-span-4 flex flex-col">
+                <CrowdStatusPanel />
+              </div>
             </div>
-            <div className="lg:col-span-5">
-              <CrowdStatusPanel />
+
+            {/* Row 2: Trend Graph (8 Cols) + Active Safety Alerts (4 Cols) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <div className="lg:col-span-8 flex flex-col">
+                <TrendChart />
+              </div>
+              <div className="lg:col-span-4 flex flex-col">
+                <ActiveAlerts />
+              </div>
+            </div>
+
+            {/* Row 3: Spatial Map (6 Cols) + Explainable Risk Decomposition (6 Cols) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <div className="lg:col-span-6 flex flex-col">
+                <GateMap />
+              </div>
+              <div className="lg:col-span-6 flex flex-col">
+                <RiskExplainer />
+              </div>
+            </div>
+
+            {/* Row 4: Thermal Heatmap (6 Cols) + Facility Zones Overview (6 Cols) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <div className="lg:col-span-6 flex flex-col">
+                <Heatmap />
+              </div>
+              <div className="lg:col-span-6 flex flex-col">
+                <LocationsList />
+              </div>
+            </div>
+
+            {/* Row 5: Full-Width Public Safety Incident Management Log */}
+            <div>
+              <IncidentLog />
+            </div>
+
+            {/* Row 6: System Scope Boundaries Documentation */}
+            <div>
+              <ScopeSection />
             </div>
           </div>
         )}
 
-        {/* Row 2: Full-Width — Crowd Density & Movement Trend Graph (Recharts) */}
-        {(activeTab === "all" ||
-          activeTab === "analytics" ||
-          activeTab === "camera") && (
-          <div>
-            <TrendChart />
+        {/* VIEW 2: Dedicated Live Vision & Telemetry Tab */}
+        {activeTab === "camera" && (
+          <div className="space-y-5 animate-in fade-in duration-200">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <div className="lg:col-span-7 xl:col-span-8 flex flex-col">
+                <VideoFeed />
+              </div>
+              <div className="lg:col-span-5 xl:col-span-4 flex flex-col">
+                <CrowdStatusPanel />
+              </div>
+            </div>
+            <div>
+              <TrendChart />
+            </div>
           </div>
         )}
 
-        {/* Row 3: Two-Column — Locations List (All Gates) | Active Safety Alerts */}
-        {(activeTab === "all" ||
-          activeTab === "alerts" ||
-          activeTab === "camera") && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-6">
+        {/* VIEW 3: Dedicated Trends & Analytics Tab */}
+        {activeTab === "analytics" && (
+          <div className="space-y-5 animate-in fade-in duration-200">
+            <div>
+              <TrendChart />
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <div className="lg:col-span-6 flex flex-col">
+                <RiskExplainer />
+              </div>
+              <div className="lg:col-span-6 flex flex-col">
+                <Heatmap />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* VIEW 4: Dedicated Spatial Map & Heatmap Tab */}
+        {activeTab === "map" && (
+          <div className="space-y-5 animate-in fade-in duration-200">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <div className="lg:col-span-6 flex flex-col">
+                <GateMap />
+              </div>
+              <div className="lg:col-span-6 flex flex-col">
+                <Heatmap />
+              </div>
+            </div>
+            <div>
               <LocationsList />
             </div>
-            <div className="lg:col-span-6">
-              <ActiveAlerts />
+          </div>
+        )}
+
+        {/* VIEW 5: Dedicated Incidents & Alerts Tab */}
+        {activeTab === "alerts" && (
+          <div className="space-y-5 animate-in fade-in duration-200">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <div className="lg:col-span-5 flex flex-col">
+                <ActiveAlerts />
+              </div>
+              <div className="lg:col-span-7 flex flex-col">
+                <LocationsList />
+              </div>
             </div>
-          </div>
-        )}
-
-        {/* Row 4: Spatial Gate Map & Explainable Risk Calculation */}
-        {(activeTab === "all" || activeTab === "map") && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-6">
-              <GateMap />
+            <div>
+              <IncidentLog />
             </div>
-            <div className="lg:col-span-6">
-              <RiskExplainer />
-            </div>
-          </div>
-        )}
-
-        {/* Row 5: Crowd Density Heatmap Across All Zones */}
-        {(activeTab === "all" || activeTab === "map") && (
-          <div>
-            <Heatmap />
-          </div>
-        )}
-
-        {/* Row 6: Public Safety Incident Log */}
-        {(activeTab === "all" || activeTab === "alerts") && (
-          <div>
-            <IncidentLog />
-          </div>
-        )}
-
-        {/* Row 8: In-Scope vs Out-of-Scope Section */}
-        {activeTab === "all" && (
-          <div>
-            <ScopeSection />
           </div>
         )}
       </main>
@@ -168,10 +225,14 @@ export const MonitoringDashboard: React.FC = () => {
         />
       )}
 
+      {/* Floating Circular AI Chatbot */}
+      <AIChatbot />
+
       {/* Footer */}
-      <footer className="w-full glass-panel border-t py-4 px-6 text-center text-xs text-slate-500 dark:text-slate-400 font-medium">
+      <footer className="w-full glass-panel border-t py-3.5 px-6 text-center text-xs text-slate-500 dark:text-slate-400 font-medium">
         <p>
-          CROWDGUARD · Real-Time Public Safety & Crowd Surge Prevention System
+          CROWDGUARD · Real-Time Public Safety & Crowd Surge Prevention
+          Operations Center
         </p>
       </footer>
     </div>

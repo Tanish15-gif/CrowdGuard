@@ -29,7 +29,7 @@ export interface AssistantContext {
 
 export class AIAssistantService {
   /**
-   * Generates a context-rich, intelligent response to user queries.
+   * Generates a context-rich, intelligent response to user queries without emojis.
    */
   public static generateResponse(
     query: string,
@@ -41,15 +41,16 @@ export class AIAssistantService {
   } {
     const q = query.toLowerCase().trim();
 
-    // 1. Live Telemetry / Gate Status
+    // 1. Live Telemetry / Zone Status
     if (
       q.includes("current status") ||
       q.includes("how is") ||
       q.includes("telemetry") ||
-      q.includes("gate 1") ||
-      q.includes("gate 2") ||
-      q.includes("gate 3") ||
-      q.includes("gate 4") ||
+      q.includes("zone 1") ||
+      q.includes("zone 2") ||
+      q.includes("zone 3") ||
+      q.includes("zone 4") ||
+      q.includes("gate") ||
       q.includes("live data")
     ) {
       const loc = context.selectedLocation || context.locations[0];
@@ -61,12 +62,12 @@ export class AIAssistantService {
 
       return {
         text:
-          `📍 **Live Telemetry for ${loc?.locationName || "Monitored Zone"}**:\n\n` +
+          `**Live Telemetry for ${loc?.locationName.replace(/Gate/gi, "Zone") || "Monitored Zone"}**:\n\n` +
           `• **Current Crowd Count**: \`${count}\` people (Capacity: \`${loc?.zoneCapacity || 1000}\` max)\n` +
           `• **Crowd Density Rate**: \`${density}%\` (Safety threshold: \`60%\`)\n` +
           `• **Risk Score**: \`${riskScore} / 100\` (${riskLevel})\n` +
-          `• **Surge State**: ${reading?.surgeDetected ? "🚨 **SURGE ACTIVE**" : "✅ Clear (Normal flux)"}\n` +
-          `• **Flow Anomaly**: ${reading?.movementAnomaly ? "⚠️ **Turbulent Movement**" : "✅ Laminar Flow"}\n\n` +
+          `• **Surge State**: ${reading?.surgeDetected ? "**SURGE ACTIVE**" : "Clear (Normal flux)"}\n` +
+          `• **Flow Anomaly**: ${reading?.movementAnomaly ? "**Turbulent Movement**" : "Laminar Flow"}\n\n` +
           `Data is streamed with sub-second latency via ASP.NET Core SignalR hub.`,
         quickSuggestions: [
           "Explain XAI Risk Formula",
@@ -87,13 +88,13 @@ export class AIAssistantService {
     ) {
       return {
         text:
-          `🧠 **Explainable AI (XAI) Multi-Factor Risk Calculation**\n\n` +
-          `CrowdGuard AI rejects opaque black-box models. Every risk score is computed using a transparent, multi-factor aggregation persisted in the SQL Server \`RiskEvents\` table:\n\n` +
+          `**Explainable AI (XAI) Multi-Factor Risk Calculation**\n\n` +
+          `CrowdGuard calculates risk scores via transparent, multi-factor aggregation persisted in the SQL Server \`RiskEvents\` table:\n\n` +
           `$$\\text{FinalRiskScore} = \\text{Density}(40\\%) + \\text{Surge}(25\\%) + \\text{Movement}(20\\%) + \\text{Capacity}(15\\%)\$$\n\n` +
           `**Factor Weights Breakdown**:\n` +
           `1. **Crowd Density (40%)**: Ratio of detected persons to physical zone area.\n` +
           `2. **Surge Velocity (25%)**: Rate-of-change of inbound pedestrian flow velocity.\n` +
-          `3. **Movement Turbulence (20%)**: Counter-flow and abnormal multi-directional vector anomalies.\n` +
+          `3. **Movement Turbulence (20%)**: Counter-flow and abnormal velocity vector anomalies.\n` +
           `4. **Capacity Saturation (15%)**: Real-time load against venue structural threshold.\n\n` +
           `**Score Categories**:\n` +
           `• \`0.0 - 39.9\`: **NORMAL** (Safe)\n` +
@@ -103,36 +104,12 @@ export class AIAssistantService {
         quickSuggestions: [
           "Show Database Schema",
           "Trigger Critical Alert",
-          "What is the theme?",
+          "How does YOLO Vision work?",
         ],
       };
     }
 
-    // 3. Problem Code & Hackathon Theme
-    if (
-      q.includes("theme") ||
-      q.includes("problem code") ||
-      q.includes("rih-ps-015") ||
-      q.includes("hackathon") ||
-      q.includes("purpose") ||
-      q.includes("what is crowdguard")
-    ) {
-      return {
-        text:
-          `🛡️ **CrowdGuard AI — Disaster Management & Public Safety**\n\n` +
-          `• **Problem Code**: \`RIH-PS-015\`\n` +
-          `• **Theme**: **Disaster Management & Public Safety**\n` +
-          `• **Mission**: Proactive stampede prevention, crowd surge detection, and automated disaster mitigation for major transit hubs, stadium concourses, and festival grounds.\n` +
-          `• **Zero-Login Flow**: The system boots directly into live operational monitoring without authentication barriers so safety operators have immediate zero-friction situational awareness.`,
-        quickSuggestions: [
-          "Explain Features",
-          "How does YOLO work?",
-          "Show Demo Scenarios",
-        ],
-      };
-    }
-
-    // 4. Vision AI / YOLO Detection
+    // 3. Vision AI / YOLO Detection
     if (
       q.includes("yolo") ||
       q.includes("vision") ||
@@ -143,22 +120,21 @@ export class AIAssistantService {
     ) {
       return {
         text:
-          `📹 **YOLOv8 Vision AI Pipeline**\n\n` +
-          `• **Architecture**: Client/Edge inference model (\`YOLOv8s-Crowd\`) optimized for high-density pedestrian counting.\n` +
-          `• **Bounding Boxes**: Renders bounding boxes, tracking IDs, confidence scores ($>0.80$), and velocity vectors at 30 FPS.\n` +
-          `• **Dual-Feed Capability**:\n` +
-          `  1. **CCTV AI Sim**: Simulated tactical surveillance feed with perspective concourse grid, vanishing point convergence, and scanning reticle.\n` +
-          `  2. **Live Webcam**: Real-time webcam hardware feed with on-canvas bounding box tracking.\n` +
-          `• **Latency**: ~12ms edge inference loop.`,
+          `**YOLO11 Vision & Tracking Pipeline**\n\n` +
+          `• **Architecture**: Standalone Python service running \`YOLO11s\` + \`ByteTrack\` multi-object tracking.\n` +
+          `• **Object Filter**: Class 0 (\`person\` class only).\n` +
+          `• **Features**: Centroid tracking IDs, velocity calculation, rapid movement detection, and temporal crowd surge measurement.\n` +
+          `• **Browser Fallback**: In-browser TensorFlow.js COCO-SSD detection for local webcam mode.\n` +
+          `• **Streaming**: Sub-second MJPEG stream with tactical HUD overlay at \`http://localhost:5000/video_feed\`.`,
         quickSuggestions: [
           "How does SignalR work?",
           "What is the Incident Lifecycle?",
-          "Show Gate Map",
+          "Show Spatial Zone Map",
         ],
       };
     }
 
-    // 5. SignalR Real-Time Telemetry
+    // 4. SignalR Real-Time Telemetry
     if (
       q.includes("signalr") ||
       q.includes("realtime") ||
@@ -169,15 +145,15 @@ export class AIAssistantService {
     ) {
       return {
         text:
-          `⚡ **Real-Time SignalR Hub Architecture**\n\n` +
-          `CrowdGuard AI communicates over an ASP.NET Core SignalR hub (\`@microsoft/signalr\` client) providing sub-second bi-directional streaming:\n\n` +
+          `**Real-Time SignalR Hub Architecture**\n\n` +
+          `CrowdGuard communicates over an ASP.NET Core SignalR hub (\`/crowdHub\`) providing sub-second bi-directional WebSocket streaming without polling:\n\n` +
           `**Hub Event Subscriptions**:\n` +
-          `• \`onCrowdUpdate\`: Pushes real-time continuous telemetry per gate.\n` +
-          `• \`onNewAlert\`: Dispatches pending alerts when thresholds exceed.\n` +
-          `• \`onAlertAcknowledged\`: Syncs officer authorization across all screens.\n` +
-          `• \`onIncidentCreated\`: Emits new official \`ACTIVE\` incident.\n` +
-          `• \`onIncidentResolved\`: Confirms zone stabilization and resets surge flags.\n\n` +
-          `Directly integrated with ASP.NET Core backend and SQL Server persistence.`,
+          `• \`onCrowdUpdate\`: Pushes real-time continuous telemetry per zone.\n` +
+          `• \`onNewAlert\`: Dispatches pending alerts when safety limits are exceeded.\n` +
+          `• \`onAlertAcknowledged\`: Syncs operator authorization across all connected clients.\n` +
+          `• \`onIncidentCreated\`: Emits new official \`ACTIVE\` incident record.\n` +
+          `• \`onIncidentResolved\`: Confirms zone stabilization and updates incident status to \`RESOLVED\`.\n\n` +
+          `Directly integrated with EF Core and SQL Server persistence.`,
         quickSuggestions: [
           "Show Database Schema",
           "Trigger Crowd Surge",
@@ -186,7 +162,7 @@ export class AIAssistantService {
       };
     }
 
-    // 6. Incident Lifecycle & Human-in-the-Loop
+    // 5. Incident Lifecycle & Human-in-the-Loop
     if (
       q.includes("incident") ||
       q.includes("alert") ||
@@ -197,8 +173,8 @@ export class AIAssistantService {
     ) {
       return {
         text:
-          `🚨 **Human-in-the-Loop Incident Lifecycle**\n\n` +
-          `To prevent false automated lockdowns and ensure responsible AI governance, alerts **never auto-dismiss**:\n\n` +
+          `**Human-in-the-Loop Incident Lifecycle**\n\n` +
+          `To prevent false automated lockdowns and ensure safety compliance, alerts **never auto-dismiss**:\n\n` +
           `1. **Threshold Exceeded**: Density $\\ge 60\\%$ or sudden velocity surge creates an \`Alert\` (Status: \`PENDING\`).\n` +
           `2. **Personnel Authorization**: Safety officer clicks **\`[ ACKNOWLEDGE ALERT ]\`**.\n` +
           `   • Alert status transitions to \`ACKNOWLEDGED\`.\n` +
@@ -207,12 +183,12 @@ export class AIAssistantService {
         quickSuggestions: [
           "Trigger Critical Alert",
           "Show In-Scope vs Out-of-Scope",
-          "Explain Gate Map",
+          "Explain Spatial Zone Map",
         ],
       };
     }
 
-    // 7. Database Schema
+    // 6. Database Schema
     if (
       q.includes("schema") ||
       q.includes("database") ||
@@ -222,13 +198,13 @@ export class AIAssistantService {
     ) {
       return {
         text:
-          `🗄️ **SQL Server Database Architecture (\`CrowdGuardAI\`)**\n\n` +
+          `**SQL Server Database Architecture (\`CrowdGuardAI\`)**\n\n` +
           `The system relies on 5 normalized tables with strict TypeScript DTO contracts:\n\n` +
-          `1. **\`Locations\`**: Gate ID, Name, ZoneCapacity (1000), Latitude/Longitude (Nullable).\n` +
+          `1. **\`Locations\`**: LocationId, LocationName, ZoneCapacity (1000), Latitude/Longitude (Nullable).\n` +
           `2. **\`CrowdReadings\`**: ReadingId, LocationId, CrowdCount, Density, SurgeDetected, MovementAnomaly, RiskScore, RiskLevel, AlertStatus, Timestamp.\n` +
           `3. **\`Alerts\`**: AlertId, LocationId, ReadingId, RiskLevel, RiskScore, Reason, Status (\`PENDING\` | \`ACKNOWLEDGED\` | \`RESOLVED\`).\n` +
           `4. **\`Incidents\`**: IncidentId, IncidentCode (\`CG-001\`), LocationId, AlertId, Status (\`ACTIVE\` | \`RESOLVED\` — 2 States Only).\n` +
-          `5. **\`RiskEvents\`**: RiskEventId, LocationId, DensityScore, SurgeScore, MovementScore, CapacityScore, FinalRiskScore.`,
+          `5. **\`RiskEvents\`**: RiskEventId, LocationId, DensityScore, SurgeScore, MovementScore, ZoneCapacityScore, FinalRiskScore.`,
         quickSuggestions: [
           "Explain XAI Risk Formula",
           "What are In-Scope Features?",
@@ -237,21 +213,21 @@ export class AIAssistantService {
       };
     }
 
-    // 8. Spatial Gate Map & Null GPS Fallback
+    // 7. Spatial Zone Map & Null GPS Fallback
     if (
       q.includes("map") ||
       q.includes("spatial") ||
       q.includes("gps") ||
       q.includes("fallback") ||
-      q.includes("gate map") ||
+      q.includes("zone map") ||
       q.includes("concourse")
     ) {
       return {
         text:
-          `🗺️ **Spatial Facility Map & Deterministic GPS Fallback**\n\n` +
+          `**Spatial Facility Map & Deterministic GPS Fallback**\n\n` +
           `• In real-world venues, GPS coordinates inside indoor concourses are often \`NULL\` in the database.\n` +
-          `• When Latitude/Longitude are \`null\`, CrowdGuard AI falls back to a **deterministic architectural venue grid layout** rather than failing or dropping pins.\n` +
-          `• Gate nodes pulse with live risk status colors (Green, Amber, Orange, Red) and connect to prioritized evacuation corridors.`,
+          `• When Latitude/Longitude are \`null\`, CrowdGuard falls back to a **deterministic architectural venue grid layout** rather than failing or dropping pins.\n` +
+          `• Zone nodes pulse with live risk status colors (Green, Amber, Orange, Red) and connect to prioritized evacuation corridors.`,
         quickSuggestions: [
           "Show Heatmap Details",
           "Explain YOLO Vision",
@@ -260,7 +236,7 @@ export class AIAssistantService {
       };
     }
 
-    // 9. Operational Scope (In-Scope vs Out-of-Scope)
+    // 8. Operational Scope
     if (
       q.includes("scope") ||
       q.includes("boundary") ||
@@ -270,16 +246,16 @@ export class AIAssistantService {
     ) {
       return {
         text:
-          `📐 **Operational Scope & Boundaries**\n\n` +
-          `**✅ In-Scope Capabilities**:\n` +
+          `**Operational Scope & Boundaries**\n\n` +
+          `**In-Scope Capabilities**:\n` +
           `• Real-time crowd count and density telemetry via SignalR WebSocket hub\n` +
           `• Edge YOLO person detection canvas overlay with live tracking\n` +
           `• Explainable AI (XAI) multi-factor risk score calculation\n` +
           `• Human-in-the-loop alert acknowledgment and incident resolution\n` +
           `• Deterministic architectural spatial fallback for nullable GPS coordinates\n` +
-          `• Dual-theme support (Cyberpunk Dark Command Center & Frosted Light)\n\n` +
-          `**❌ Explicitly Out-of-Scope (By Design)**:\n` +
-          `• User authentication / passwords / session gating (Direct Public Safety Access)\n` +
+          `• Dual-theme support (Dark Command Center & Frosted Light)\n\n` +
+          `**Explicitly Out-of-Scope**:\n` +
+          `• User authentication / session gating (Direct Public Safety Access)\n` +
           `• Facial recognition or individual biometric tracking (Privacy preserved)\n` +
           `• Automated mechanical turnstile lockdown (Requires human authorization)\n` +
           `• Direct long-term DVR video archive storage`,
@@ -291,12 +267,12 @@ export class AIAssistantService {
       };
     }
 
-    // 10. Scenario Triggers
+    // 9. Scenario Triggers
     if (q.includes("surge") || q.includes("trigger surge")) {
       return {
-        text: `⚡ **Crowd Surge Influx Scenario Triggered!**\n\nSimulating a sudden rush of pedestrians entering the concourse. Density will rapidly ramp from 260 → 540 → 840 people, activating the \`SURGE\` and \`MOVEMENT ANOMALY\` flags.`,
+        text: `**Crowd Surge Influx Scenario Triggered**\n\nSimulating a sudden rush of pedestrians entering the concourse. Density will rapidly ramp from 260 → 540 → 840 people, activating the \`SURGE\` and \`MOVEMENT ANOMALY\` flags.`,
         actionButton: {
-          label: "Run Crowd Surge Now 🚀",
+          label: "Run Crowd Surge Simulation",
           scenario: "surge",
         },
       };
@@ -308,9 +284,9 @@ export class AIAssistantService {
       q.includes("trigger critical")
     ) {
       return {
-        text: `🚨 **Critical Safety Emergency Scenario!**\n\nSimulating extreme crowd compression (>90% capacity). This will trigger procedural Web Audio sirens, high-priority alert cards, and require human-in-the-loop acknowledgment to create an active incident.`,
+        text: `**Critical Safety Emergency Scenario**\n\nSimulating extreme crowd compression (>90% capacity). This will trigger procedural Web Audio sirens, high-priority alert cards, and require human-in-the-loop acknowledgment to create an active incident.`,
         actionButton: {
-          label: "Trigger Critical Emergency 🚨",
+          label: "Trigger Critical Emergency",
           scenario: "critical",
         },
       };
@@ -322,9 +298,9 @@ export class AIAssistantService {
       q.includes("high density")
     ) {
       return {
-        text: `⚠️ **High Crowd Density Scenario**\n\nSimulating 640 people (64% density). This crosses the 60% safety threshold and raises an active pending alert for supervisor acknowledgment.`,
+        text: `**High Crowd Density Scenario**\n\nSimulating 640 people (64% density). This crosses the 60% safety threshold and raises an active pending alert for supervisor acknowledgment.`,
         actionButton: {
-          label: "Run High Density Simulation ⚠️",
+          label: "Run High Density Simulation",
           scenario: "high",
         },
       };
@@ -332,25 +308,24 @@ export class AIAssistantService {
 
     if (q.includes("normal") || q.includes("reset") || q.includes("clear")) {
       return {
-        text: `🟢 **Normal Crowd Flux Scenario**\n\nResetting gate telemetry to baseline safe flux (120 people, 12% capacity, Status: NONE).`,
+        text: `**Normal Crowd Flux Scenario**\n\nResetting zone telemetry to baseline safe flux (120 people, 12% capacity, Status: NONE).`,
         actionButton: {
-          label: "Set Normal Baseline 🟢",
+          label: "Set Normal Baseline",
           scenario: "normal",
         },
       };
     }
 
-    // Default Fallback / General Overview
+    // Default Fallback
     return {
       text:
-        `👋 **Welcome to CrowdGuard AI Assistant!**\n\n` +
-        `I am your interactive guide for this disaster management prototype (\`RIH-PS-015\`). Here is what you can ask me about:\n\n` +
-        `• **Features & Architecture**: YOLOv8 Vision AI, SignalR Telemetry, SVG Gate Map, Thermal Heatmap\n` +
+        `**Welcome to CrowdGuard Assistant**\n\n` +
+        `I am your interactive guide for this real-time crowd safety management prototype. Ask me about:\n\n` +
+        `• **Features & Architecture**: YOLO11 Vision, SignalR Telemetry, SVG Zone Map, Thermal Heatmap\n` +
         `• **Mathematical Logic**: Explainable AI (XAI) multi-factor risk formula\n` +
         `• **Governance**: Human-in-the-loop alert & incident resolution lifecycle\n` +
         `• **Database**: Exact SQL Server schema & DTO contracts\n` +
-        `• **Interactive Demo**: Tell me to trigger Normal, High Density, Surge, or Critical scenarios!\n\n` +
-        `What would you like to explore?`,
+        `• **Interactive Demo**: Trigger Normal, High Density, Surge, or Critical scenarios!`,
       quickSuggestions: [
         "Explain XAI Risk Formula",
         "How does YOLO Vision work?",

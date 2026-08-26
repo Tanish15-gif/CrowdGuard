@@ -46,14 +46,14 @@ export const LocationsList: React.FC = () => {
       <div>
         <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200 dark:border-white/10">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/20 border border-blue-400/40 text-blue-500 dark:text-blue-400 shadow-sm">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-500/20 border border-teal-400/40 text-teal-500 dark:text-teal-400 shadow-sm">
               <MapPin className="w-5 h-5" />
             </div>
             <div>
               <h3 className="font-extrabold text-sm text-slate-900 dark:text-white tracking-wide">
                 FACILITY MONITORING ZONES
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-300 font-medium">
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                 Click any zone to switch camera & telemetry
               </p>
             </div>
@@ -82,20 +82,20 @@ export const LocationsList: React.FC = () => {
                 onClick={() => setSelectedLocationId(loc.locationId)}
                 className={`w-full text-left p-4 rounded-2xl transition-all duration-200 flex flex-col gap-2.5 border ${
                   isSelected
-                    ? "bg-blue-500/15 dark:bg-blue-600/25 border-blue-500/60 dark:border-blue-400/60 shadow-sm"
+                    ? "bg-teal-500/15 dark:bg-teal-600/25 border-teal-500/60 dark:border-teal-400/60 shadow-sm"
                     : "glass-panel-subtle hover:bg-slate-200 dark:hover:bg-slate-800/80"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div
-                      className={`w-2.5 h-2.5 rounded-full ${isSelected ? "bg-blue-500 dark:bg-blue-400 animate-ping" : "bg-slate-400"}`}
+                      className={`w-2.5 h-2.5 rounded-full ${isSelected ? "bg-teal-500 dark:bg-teal-400 animate-ping" : "bg-slate-400"}`}
                     />
                     <span className="font-extrabold text-sm text-slate-900 dark:text-white truncate">
                       {loc.locationName.replace(/Gate/gi, "Zone")}
                     </span>
                     {isSelected && (
-                      <span className="px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-700 dark:text-blue-300 text-[10px] font-black border border-blue-500/30">
+                      <span className="px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-700 dark:text-teal-300 text-[10px] font-black border border-teal-500/30">
                         MONITORED
                       </span>
                     )}

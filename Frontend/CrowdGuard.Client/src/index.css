@@ -4,37 +4,37 @@
 
 @layer base {
   :root, .dark {
-    --bg-page: #020617;
+    --bg-page: #030712;
     --text-main: #f8fafc;
     --text-muted: #94a3b8;
     --text-subtle: #cbd5e1;
-    --glass-bg: rgba(15, 23, 42, 0.90);
-    --glass-border: rgba(59, 130, 246, 0.28);
-    --glass-subtle-bg: rgba(30, 41, 59, 0.75);
+    --glass-bg: rgba(8, 18, 36, 0.88);
+    --glass-border: rgba(20, 184, 166, 0.28);
+    --glass-subtle-bg: rgba(12, 26, 50, 0.72);
     --glass-subtle-border: rgba(255, 255, 255, 0.12);
-    --glass-btn-bg: rgba(30, 41, 59, 0.85);
-    --glass-btn-hover: rgba(51, 65, 85, 0.95);
-    --glass-btn-border: rgba(255, 255, 255, 0.2);
-    --card-inner-bg: rgba(2, 6, 23, 0.65);
+    --glass-btn-bg: rgba(15, 35, 65, 0.85);
+    --glass-btn-hover: rgba(20, 55, 95, 0.95);
+    --glass-btn-border: rgba(20, 184, 166, 0.4);
+    --card-inner-bg: rgba(3, 10, 22, 0.78);
     --card-inner-border: rgba(255, 255, 255, 0.1);
-    --shadow-panel: 0 12px 40px -8px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    --shadow-panel: 0 14px 44px -10px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(20, 184, 166, 0.16), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
   }
 
   .light {
-    --bg-page: #f1f5f9;
+    --bg-page: #f0fdfa;
     --text-main: #0f172a;
     --text-muted: #475569;
     --text-subtle: #334155;
     --glass-bg: rgba(255, 255, 255, 0.95);
-    --glass-border: rgba(203, 213, 225, 0.95);
-    --glass-subtle-bg: rgba(241, 245, 249, 0.95);
-    --glass-subtle-border: rgba(203, 213, 225, 0.9);
+    --glass-border: rgba(153, 246, 228, 0.95);
+    --glass-subtle-bg: rgba(240, 253, 250, 0.92);
+    --glass-subtle-border: rgba(153, 246, 228, 0.8);
     --glass-btn-bg: rgba(255, 255, 255, 0.95);
-    --glass-btn-hover: rgba(241, 245, 249, 1);
-    --glass-btn-border: rgba(203, 213, 225, 1);
+    --glass-btn-hover: rgba(230, 252, 248, 1);
+    --glass-btn-border: rgba(153, 246, 228, 1);
     --card-inner-bg: #ffffff;
-    --card-inner-border: #e2e8f0;
-    --shadow-panel: 0 10px 30px -5px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.06);
+    --card-inner-border: #ccfbf1;
+    --shadow-panel: 0 12px 32px -6px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(153, 246, 228, 0.6);
   }
 }
 
@@ -42,6 +42,11 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg-page);
+  background-image: 
+    radial-gradient(circle at 10% 10%, rgba(20, 184, 166, 0.09) 0%, transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.05) 0%, transparent 60%);
+  background-attachment: fixed;
   color: var(--text-main);
   font-feature-settings: "rlig" 1, "calt" 1;
   transition: background-color 0.25s ease, color 0.25s ease;
@@ -75,7 +80,8 @@ body {
 
 .glass-button:hover {
   background: var(--glass-btn-hover);
-  border-color: rgba(59, 130, 246, 0.6);
+  border-color: rgba(20, 184, 166, 0.8);
+  box-shadow: 0 0 14px rgba(20, 184, 166, 0.4);
   transform: translateY(-1px);
 }
 
@@ -88,23 +94,26 @@ body {
   background: var(--bg-page);
 }
 ::-webkit-scrollbar-thumb {
-  background: #64748b;
+  background: #1e293b;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #334155;
 }
 
-/* Glowing text utilities */
-.glow-blue {
-  text-shadow: 0 0 16px rgba(59, 130, 246, 0.8);
+/* Glowing text and outline utilities */
+.glow-teal {
+  text-shadow: 0 0 16px rgba(20, 184, 166, 0.85);
+}
+.glow-cyan {
+  text-shadow: 0 0 16px rgba(6, 182, 212, 0.85);
+}
+.glow-emerald {
+  text-shadow: 0 0 16px rgba(16, 185, 129, 0.85);
 }
 .glow-red {
   text-shadow: 0 0 18px rgba(239, 68, 68, 0.85);
 }
-.glow-green {
-  text-shadow: 0 0 16px rgba(16, 185, 129, 0.8);
-}
 .glow-amber {
-  text-shadow: 0 0 16px rgba(245, 158, 11, 0.8);
+  text-shadow: 0 0 16px rgba(245, 158, 11, 0.85);
 }

@@ -66,15 +66,15 @@ export const LocationSelector: React.FC = () => {
     <div className="relative inline-block text-left" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="glass-panel px-4 py-2.5 rounded-2xl flex items-center gap-3 hover:border-blue-400 transition-all text-left shadow-lg group min-w-[280px] sm:min-w-[340px]"
+        className="glass-panel px-4 py-2.5 rounded-2xl flex items-center gap-3 hover:border-teal-400 transition-all text-left shadow-lg group min-w-[280px] sm:min-w-[340px]"
       >
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/20 border border-blue-400/40 text-blue-500 dark:text-blue-400 group-hover:scale-105 transition-transform shadow-sm">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-500/20 border border-teal-400/40 text-teal-500 dark:text-teal-400 group-hover:scale-105 transition-transform shadow-sm">
           <MapPin className="w-5 h-5" />
         </div>
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-xs text-slate-500 dark:text-slate-300 font-bold">
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-bold">
               Monitoring Zone:
             </span>
             {selectedReading && getRiskBadge(selectedReading.riskLevel)}
@@ -87,14 +87,14 @@ export const LocationSelector: React.FC = () => {
         </div>
 
         <ChevronDown
-          className={`w-4 h-4 text-slate-500 dark:text-slate-300 transition-transform duration-200 ${isOpen ? "rotate-180 text-blue-500" : ""}`}
+          className={`w-4 h-4 text-slate-500 dark:text-slate-400 transition-transform duration-200 ${isOpen ? "rotate-180 text-teal-500" : ""}`}
         />
       </button>
 
       {/* Dropdown Menu */}
       {isOpen && (
-        <div className="absolute left-0 mt-2 w-88 rounded-2xl glass-panel shadow-2xl z-50 p-2 space-y-1.5 animate-in fade-in zoom-in-95 duration-150">
-          <div className="px-3 py-2 text-xs font-extrabold text-slate-500 dark:text-slate-300 uppercase tracking-wider flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-2">
+        <div className="absolute left-0 mt-2 w-88 rounded-2xl glass-panel shadow-2xl z-50 p-2 space-y-1.5 animate-in fade-in zoom-in-95 duration-150 border border-teal-500/30">
+          <div className="px-3 py-2 text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-2">
             <span>Available Camera Zones ({locations.length})</span>
             <span>Capacity</span>
           </div>
@@ -112,7 +112,7 @@ export const LocationSelector: React.FC = () => {
                 }}
                 className={`w-full text-left px-3.5 py-2.5 rounded-xl transition-all flex items-center justify-between gap-3 ${
                   isSelected
-                    ? "bg-blue-500/20 dark:bg-blue-600/30 border border-blue-400/60 text-slate-900 dark:text-white shadow-sm"
+                    ? "bg-teal-500/20 dark:bg-teal-600/30 border border-teal-400/60 text-slate-900 dark:text-white shadow-sm"
                     : "hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-transparent"
                 }`}
               >
@@ -122,7 +122,7 @@ export const LocationSelector: React.FC = () => {
                       {loc.locationName.replace(/Gate/gi, "Zone")}
                     </span>
                     {isSelected && (
-                      <Check className="w-4 h-4 text-blue-500 dark:text-blue-400" />
+                      <Check className="w-4 h-4 text-teal-500 dark:text-teal-400" />
                     )}
                   </div>
                   <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-300">

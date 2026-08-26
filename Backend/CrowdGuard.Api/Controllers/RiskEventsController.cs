@@ -16,7 +16,7 @@ public class RiskEventsController : ControllerBase
         if (latest)
         {
             var re = await _riskEventRepo.GetLatestByLocationAsync(locationId);
-            return re == null ? NotFound() : Ok(re);
+            return Ok(re);
         }
         var all = await _riskEventRepo.GetAllAsync();
         return Ok(all.Where(r => r.LocationId == locationId));
