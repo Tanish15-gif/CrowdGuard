@@ -15,6 +15,29 @@
 
 ---
 
+## Project & Hackathon Information
+
+| Parameter                   | Details                                       |
+| :-------------------------- | :-------------------------------------------- |
+| **Hackathon**               | **Rizvi Innovation Hackathon (RIH)**          |
+| **Team Name**               | **T-Force**                                   |
+| **Problem Code (PsCode)**   | **`RIH-PS-015`**                              |
+| **Theme**                   | **Disaster Management**                       |
+| **Problem Statement Title** | **AI-Based Crowd & Public Safety Management** |
+
+### Team Members (Team T-Force)
+
+| Name               | Role                                | Responsibilities                                                                            |
+| :----------------- | :---------------------------------- | :------------------------------------------------------------------------------------------ |
+| **Tanish Gupta**   | **Team Leader & Backend Architect** | Full Backend Engineering (.NET 10 Web API, SignalR Hub, EF Core, SQL Server, XAI Algorithm) |
+| **Sangam Gupta**   | **Frontend Designer**               | UI/UX Architecture, Responsive Layouts & Tailwind Theme Design                              |
+| **Yash Gupta**     | **Frontend Designer**               | Command Center Dashboards, Recharts Visualizations & Component Styling                      |
+| **Jyoti Yadav**    | **Python & Vision Developer**       | YOLO11s Model Integration, ByteTrack Tracking Pipeline & Video Streaming                    |
+| **Aman Yadav**     | **QA & System Tester**              | End-to-End Testing, API Validation & Latency Verification                                   |
+| **Riyanshu Gupta** | **QA & System Tester**              | Scenario Simulation Testing, Threshold Evaluation & Edge Case QA                            |
+
+---
+
 ## The Problem
 
 Large public gatherings — transit concourses, stadium gates, pilgrimage routes, and public event plazas — can turn dangerous within minutes. Stampedes and crowd crushes occur not simply because overall venue attendance is high, but because local density builds up faster than manual observation can respond. By the time human personnel visually spot compression, the situation is frequently already critical.
@@ -305,4 +328,4 @@ python app.py --source 0
 
 ## License
 
-Distributed under the MIT License. Built for real-time crowd safety management and disaster prevention.
+This software and prototype were developed exclusively for demonstration, testing, and evaluation at the **Rizvi Innovation Hackathon (RIH)** by **Team T-Force** (`Problem Code: RIH-PS-015`). All rights reserved. Not permitted for unauthorized cloning, duplication, or redistribution. Refer to the [`LICENSE`](./LICENSE) file for complete terms.

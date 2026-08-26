@@ -1,0 +1,15 @@
+# GitHub Linguist Language Highlighting Configuration
+# Prioritize C# (.NET Core) and Python (YOLO Vision) in repository language statistics
+
+*.cs linguist-detectable=true
+*.cs linguist-language=C#
+*.py linguist-detectable=true
+*.py linguist-language=Python
+
+# Exclude generated files, build artifacts, and vendor packages
+Backend/CrowdGuard.Api/bin/** linguist-vendored
+Backend/CrowdGuard.Api/obj/** linguist-vendored
+Frontend/CrowdGuard.Client/node_modules/** linguist-vendored
+Frontend/CrowdGuard.Client/dist/** linguist-vendored
+Frontend/CrowdGuard.Client/package-lock.json linguist-generated
+

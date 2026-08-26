@@ -1,0 +1,53 @@
+HACKATHON DEMONSTRATION & PROPRIETARY EVALUATION LICENSE
+
+Project: CrowdGuard — Real-Time AI-Based Crowd & Public Safety Management System
+Team: T-Force
+Event: Rizvi Innovation Hackathon (RIH)
+Problem Code: RIH-PS-015
+Theme: Disaster Management
+Problem Statement Title: AI-Based Crowd & Public Safety Management
+
+Authors (Team T-Force):
+- Tanish Gupta (Team Leader & Backend Architect)
+- Sangam Gupta (Frontend Designer)
+- Yash Gupta (Frontend Designer)
+- Jyoti Yadav (Python & Vision Developer)
+- Aman Yadav (QA & System Tester)
+- Riyanshu Gupta (QA & System Tester)
+
+Copyright (c) 2026 Team T-Force. All rights reserved.
+
+==============================================================================
+TERMS AND CONDITIONS FOR EVALUATION & DEMONSTRATION ONLY
+==============================================================================
+
+1. PURPOSE & SCOPE
+   This software, including all source code, machine learning pipelines,
+   computer vision scripts, backend API services, SignalR hubs, architectural
+   designs, and documentation, was developed exclusively by Team T-Force for
+   demonstration, testing, and evaluation at the Rizvi Innovation Hackathon (RIH).
+
+2. NON-COMMERCIAL & NON-REDISTRIBUTION RESTRICTION
+   - Permission is granted solely to the hackathon organizers, judges, evaluators,
+     and authorized mentors to inspect, execute, and evaluate this codebase for
+     the purpose of assessment and scoring.
+   - You MAY NOT clone, fork, reproduce, duplicate, copy, modify, distribute,
+     publish, sub-license, reverse engineer, or commercially exploit any portion
+     of this software or architecture without express prior written consent from
+     Team T-Force.
+
+3. INTELLECTUAL PROPERTY & PROPRIETARY RIGHTS
+   All algorithms, Explainable AI (XAI) multi-factor risk scoring equations,
+   SignalR real-time orchestration patterns, and custom user interface designs
+   remain the exclusive intellectual property of Team T-Force.
+
+4. DISCLAIMER OF WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL
+   THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+   LIABILITY ARISING FROM THE USE OR EVALUATION OF THIS SOFTWARE.
+
+==============================================================================
+Team T-Force · Rizvi Innovation Hackathon (RIH) · Problem Code: RIH-PS-015
+==============================================================================
