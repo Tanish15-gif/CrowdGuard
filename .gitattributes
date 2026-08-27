@@ -10,7 +10,7 @@
 # 2. Exclude Frontend directory completely from GitHub language breakdown
 Frontend/** linguist-vendored
 *.ts linguist-detectable=false
-*.tsx linguist-detectable=false\
+*.tsx linguist-detectable=false
 *.css linguist-detectable=false
 *.html linguist-detectable=false
 *.json linguist-detectable=false
