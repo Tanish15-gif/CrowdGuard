@@ -1,15 +1,24 @@
-# GitHub Linguist Language Highlighting Configuration
-# Prioritize C# (.NET Core) and Python (YOLO Vision) in repository language statistics
+# GitHub Linguist Overrides
+# https://github.com/github-linguist/linguist/blob/master/docs/overrides.md
 
+# 1. Force C# (.NET 10) and Python (YOLO Vision) to be prioritized in language stats
 *.cs linguist-detectable=true
 *.cs linguist-language=C#
 *.py linguist-detectable=true
 *.py linguist-language=Python
 
-# Exclude generated files, build artifacts, and vendor packages
+# 2. Exclude Frontend directory completely from GitHub language breakdown
+Frontend/** linguist-vendored
+*.ts linguist-detectable=false
+*.tsx linguist-detectable=false\
+*.css linguist-detectable=false
+*.html linguist-detectable=false
+*.json linguist-detectable=false
+*.svg linguist-detectable=false
+*.md linguist-documentation=true
+
+# 3. Exclude backend build artifacts and temporary files
 Backend/CrowdGuard.Api/bin/** linguist-vendored
 Backend/CrowdGuard.Api/obj/** linguist-vendored
-Frontend/CrowdGuard.Client/node_modules/** linguist-vendored
-Frontend/CrowdGuard.Client/dist/** linguist-vendored
-Frontend/CrowdGuard.Client/package-lock.json linguist-generated
-
+**/bin/** linguist-vendored
+**/obj/** linguist-vendored

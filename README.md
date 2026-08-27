@@ -31,7 +31,7 @@
 | :----------------- | :---------------------------------- | :------------------------------------------------------------------------------------------ |
 | **Tanish Gupta**   | **Team Leader & Backend Architect** | Full Backend Engineering (.NET 10 Web API, SignalR Hub, EF Core, SQL Server, XAI Algorithm) |
 | **Sangam Gupta**   | **Frontend Designer**               | UI/UX Architecture, Responsive Layouts & Tailwind Theme Design                              |
-| **Yash Gupta**     | **Frontend Designer**               | Command Center Dashboards, Recharts Visualizations & Component Styling                      |
+| **Yash Chavan**    | **Frontend Designer**               | Command Center Dashboards, Recharts Visualizations & Component Styling                      |
 | **Jyoti Yadav**    | **Python & Vision Developer**       | YOLO11s Model Integration, ByteTrack Tracking Pipeline & Video Streaming                    |
 | **Aman Yadav**     | **QA & System Tester**              | End-to-End Testing, API Validation & Latency Verification                                   |
 | **Riyanshu Gupta** | **QA & System Tester**              | Scenario Simulation Testing, Threshold Evaluation & Edge Case QA                            |
